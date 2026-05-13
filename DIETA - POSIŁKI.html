@@ -1,0 +1,2534 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FAF6F0">
+<meta name="description" content="KuchniaPro — planer posiłków, lista zakupów, spiżarnia i tryb gotowania">
+<title>KuchniaPro · Planer kulinarny</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   KuchniaPro — design system
+   Estetyka: editorial / refined / cucina premium
+   ============================================================ */
+:root{
+  /* paleta */
+  --bg:           #FAF6F0;
+  --bg-2:         #F2EBE0;
+  --paper:        #FFFFFF;
+  --ink:          #1A1612;
+  --ink-2:        #4A413A;
+  --ink-3:        #8A8076;
+  --line:         #E5DDD0;
+  --line-2:       #D6CCBA;
+  --olive:        #4A5D3A;
+  --olive-2:      #6B8156;
+  --olive-soft:   #E8EBE0;
+  --terra:        #B8553D;
+  --terra-soft:   #F4E2DA;
+  --gold:         #C9985A;
+  --danger:       #9B3232;
+  --danger-soft:  #F2DCDC;
+  --shadow-sm:    0 1px 2px rgba(26,22,18,.04), 0 2px 6px rgba(26,22,18,.04);
+  --shadow-md:    0 2px 8px rgba(26,22,18,.06), 0 12px 32px rgba(26,22,18,.08);
+  --shadow-lg:    0 4px 12px rgba(26,22,18,.08), 0 24px 64px rgba(26,22,18,.12);
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --display: 'Fraunces', 'Times New Roman', serif;
+  --body: 'Geist', -apple-system, system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overscroll-behavior-y:none}
+body{min-height:100vh;min-height:100dvh}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;font-size:inherit}
+input,select,textarea{font-family:inherit;color:inherit;font-size:inherit}
+h1,h2,h3,h4{font-family:var(--display);font-weight:500;letter-spacing:-0.01em;margin:0}
+h1{font-size:2.4rem;letter-spacing:-0.025em;line-height:1.05}
+h2{font-size:1.6rem;letter-spacing:-0.02em}
+h3{font-size:1.15rem;font-weight:600}
+.serif{font-family:var(--display)}
+.italic{font-style:italic}
+.eyebrow{font-family:var(--body);font-size:.7rem;text-transform:uppercase;letter-spacing:.18em;color:var(--ink-3);font-weight:500}
+.muted{color:var(--ink-3)}
+.hidden{display:none !important}
+
+/* ============================================================
+   APP SHELL
+   ============================================================ */
+#app{display:grid;grid-template-rows:auto 1fr auto;min-height:100vh;min-height:100dvh}
+
+/* HEADER */
+header.topbar{
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+  padding:18px 28px 12px;
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(8px);
+  background:rgba(250,246,240,.92);
+}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand .mark{
+  font-family:var(--display);font-weight:600;font-size:1.6rem;
+  letter-spacing:-0.03em;color:var(--ink);
+}
+.brand .mark em{font-style:italic;color:var(--terra);font-weight:400}
+.brand .tag{font-size:.72rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.18em;padding-left:14px;border-left:1px solid var(--line-2)}
+
+/* NAV */
+nav.tabs{
+  display:flex;gap:2px;margin-top:14px;
+  background:var(--bg-2);padding:4px;border-radius:var(--r-md);
+  width:fit-content;flex-wrap:wrap;
+}
+nav.tabs button{
+  padding:8px 16px;border-radius:7px;font-weight:500;font-size:.88rem;
+  color:var(--ink-2);transition:all .2s ease;
+}
+nav.tabs button:hover{color:var(--ink)}
+nav.tabs button.active{background:var(--ink);color:var(--bg);box-shadow:var(--shadow-sm)}
+
+main{padding:24px 28px 80px;max-width:1400px;margin:0 auto;width:100%}
+
+/* FOOTER */
+footer.statusbar{
+  border-top:1px solid var(--line);background:var(--bg);
+  padding:10px 28px;font-size:.78rem;color:var(--ink-3);
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  position:sticky;bottom:0;z-index:40;
+}
+footer.statusbar .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--olive-2);margin-right:6px;vertical-align:middle}
+
+/* ============================================================
+   PRIMITIVES
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 18px;border-radius:var(--r-md);
+  font-weight:500;font-size:.88rem;
+  border:1px solid transparent;transition:all .15s ease;
+  background:var(--paper);color:var(--ink);border-color:var(--line);
+}
+.btn:hover{border-color:var(--ink-3)}
+.btn-primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn-primary:hover{background:#000;border-color:#000}
+.btn-olive{background:var(--olive);color:#fff;border-color:var(--olive)}
+.btn-olive:hover{background:#3A4A2D;border-color:#3A4A2D}
+.btn-terra{background:var(--terra);color:#fff;border-color:var(--terra)}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--ink-2)}
+.btn-ghost:hover{background:var(--bg-2);color:var(--ink)}
+.btn-sm{padding:6px 12px;font-size:.8rem}
+.btn-icon{padding:8px;width:36px;height:36px;justify-content:center}
+.btn-danger{color:var(--danger);border-color:var(--danger-soft)}
+.btn-danger:hover{background:var(--danger-soft)}
+
+input[type="text"],input[type="number"],input[type="date"],input[type="search"],select,textarea{
+  width:100%;padding:10px 14px;border:1px solid var(--line-2);
+  border-radius:var(--r-md);background:var(--paper);
+  transition:border-color .15s,box-shadow .15s;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--olive);
+  box-shadow:0 0 0 3px var(--olive-soft);
+}
+label.field{display:block;margin-bottom:14px}
+label.field>span{display:block;font-size:.78rem;color:var(--ink-2);margin-bottom:5px;font-weight:500}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-sm)}
+.card-elev{box-shadow:var(--shadow-md)}
+
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:100px;background:var(--bg-2);font-size:.74rem;color:var(--ink-2);font-weight:500}
+.chip.olive{background:var(--olive-soft);color:var(--olive)}
+.chip.terra{background:var(--terra-soft);color:var(--terra)}
+.chip.danger{background:var(--danger-soft);color:var(--danger)}
+
+.divider{height:1px;background:var(--line);margin:18px 0;border:none}
+
+/* MODAL */
+.modal-back{position:fixed;inset:0;background:rgba(26,22,18,.4);backdrop-filter:blur(4px);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;animation:fadeIn .2s ease}
+.modal{background:var(--paper);border-radius:var(--r-lg);max-width:680px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);animation:slideUp .25s ease}
+.modal-head{padding:22px 26px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.modal-body{padding:22px 26px}
+.modal-foot{padding:14px 26px 22px;display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--line)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* TOAST */
+#toasts{position:fixed;bottom:80px;right:24px;z-index:300;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:var(--r-md);box-shadow:var(--shadow-lg);font-size:.88rem;animation:toastIn .25s ease;max-width:340px}
+.toast.olive{background:var(--olive)}
+.toast.terra{background:var(--terra)}
+.toast.danger{background:var(--danger)}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============================================================
+   PLANER (kalendarz tygodniowy)
+   ============================================================ */
+.planer-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px;gap:16px;flex-wrap:wrap}
+.week-nav{display:flex;align-items:center;gap:10px}
+.week-label{font-family:var(--display);font-size:1.05rem;font-style:italic;color:var(--ink-2);min-width:200px;text-align:center}
+
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.day-col{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;display:flex;flex-direction:column;min-height:380px}
+.day-col.today{border-color:var(--olive);box-shadow:0 0 0 1px var(--olive)}
+.day-head{padding:10px 12px;border-bottom:1px solid var(--line);background:var(--bg)}
+.day-head .dow{font-family:var(--body);font-size:.7rem;text-transform:uppercase;letter-spacing:.15em;color:var(--ink-3);font-weight:600}
+.day-head .dnum{font-family:var(--display);font-size:1.4rem;font-weight:500;line-height:1.1;color:var(--ink)}
+.day-col.today .dnum{color:var(--olive)}
+
+.day-slots{flex:1;display:flex;flex-direction:column;padding:8px 6px}
+.slot{padding:6px 8px;margin:2px 0;border-radius:6px;cursor:pointer;transition:background .15s;min-height:52px;display:flex;flex-direction:column;justify-content:center;border:1px dashed transparent}
+.slot:hover{background:var(--bg-2);border-color:var(--line-2)}
+.slot.empty{opacity:.55}
+.slot .slot-name{font-size:.65rem;text-transform:uppercase;color:var(--ink-3);letter-spacing:.1em;font-weight:600;margin-bottom:2px}
+.slot .slot-recipe{font-size:.85rem;color:var(--ink);line-height:1.25;font-weight:500}
+.slot .slot-recipe.placeholder{color:var(--ink-3);font-style:italic;font-weight:400}
+.slot .slot-meta{font-size:.7rem;color:var(--ink-3);margin-top:3px}
+
+/* slot type accents */
+.slot[data-type="sniadanie"]{border-left:3px solid var(--gold)}
+.slot[data-type="obiad"]{border-left:3px solid var(--olive)}
+.slot[data-type="kolacja"]{border-left:3px solid var(--terra)}
+.slot[data-type="przekaska"]{border-left:3px solid var(--ink-3)}
+
+.day-foot{padding:8px 10px;border-top:1px solid var(--line);background:var(--bg);display:flex;justify-content:space-between;align-items:center;font-size:.74rem}
+.day-foot .kcal-num{font-family:var(--display);font-weight:600;color:var(--ink)}
+.day-foot .kcal-num.over{color:var(--terra)}
+.day-foot .kcal-num.under{color:var(--olive)}
+
+/* day detail panel */
+.day-detail{margin-top:24px}
+.kcal-bar-wrap{margin:14px 0}
+.kcal-bar{height:8px;background:var(--bg-2);border-radius:100px;overflow:hidden;position:relative}
+.kcal-bar-fill{height:100%;background:linear-gradient(90deg,var(--olive),var(--olive-2));transition:width .4s ease;border-radius:100px}
+.kcal-bar-fill.over{background:linear-gradient(90deg,var(--terra),#D86A4D)}
+.kcal-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.kcal-stat{text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg)}
+.kcal-stat .lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-3);font-weight:600}
+.kcal-stat .val{font-family:var(--display);font-size:1.35rem;font-weight:600;color:var(--ink);margin-top:2px}
+.kcal-stat .unit{font-size:.7rem;color:var(--ink-3);margin-left:3px}
+
+/* ============================================================
+   PRZEPISY
+   ============================================================ */
+.recipes-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:16px;flex-wrap:wrap}
+.recipes-filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.recipe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.recipe-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;cursor:pointer;transition:all .2s;display:flex;flex-direction:column}
+.recipe-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--ink-3)}
+.recipe-thumb{height:100px;background:linear-gradient(135deg,var(--bg-2) 0%,var(--olive-soft) 100%);display:flex;align-items:center;justify-content:center;position:relative}
+.recipe-thumb .icon{font-size:2.6rem;opacity:.6}
+.recipe-body{padding:16px 18px;flex:1;display:flex;flex-direction:column}
+.recipe-name{font-family:var(--display);font-size:1.15rem;font-weight:600;line-height:1.2;margin-bottom:6px}
+.recipe-meta{display:flex;gap:12px;font-size:.78rem;color:var(--ink-3);margin-top:auto;padding-top:10px}
+.recipe-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+
+/* recipe detail modal */
+.recipe-detail h2{margin-bottom:6px}
+.recipe-detail .recipe-sub{color:var(--ink-3);font-size:.88rem;margin-bottom:18px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.servings-control{display:inline-flex;align-items:center;gap:8px;background:var(--bg-2);padding:4px;border-radius:100px}
+.servings-control button{width:28px;height:28px;border-radius:50%;background:var(--paper);color:var(--ink);font-weight:600;display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.servings-control input{width:40px;text-align:center;border:none;background:transparent;font-weight:600;padding:0}
+.ingredients-list{list-style:none;padding:0;margin:0}
+.ingredients-list li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.ingredients-list li:last-child{border-bottom:none}
+.ing-name{color:var(--ink)}
+.ing-amount{color:var(--ink-2);font-variant-numeric:tabular-nums;font-weight:500}
+.steps-list{padding:0;margin:0;counter-reset:step;list-style:none}
+.steps-list li{padding:12px 0 12px 36px;border-bottom:1px solid var(--line);counter-increment:step;position:relative;line-height:1.55}
+.steps-list li:last-child{border-bottom:none}
+.steps-list li::before{
+  content:counter(step);
+  position:absolute;left:0;top:11px;
+  font-family:var(--display);font-size:1.3rem;font-weight:600;color:var(--terra);
+}
+.steps-list li .timer-trigger{display:inline-flex;align-items:center;gap:5px;background:var(--olive-soft);color:var(--olive);padding:2px 9px;border-radius:100px;font-size:.78rem;font-weight:500;cursor:pointer;margin:0 3px}
+.steps-list li .timer-trigger:hover{background:var(--olive);color:#fff}
+
+/* ============================================================
+   COOK MODE
+   ============================================================ */
+.cook-mode{position:fixed;inset:0;background:var(--ink);color:var(--bg);z-index:500;display:flex;flex-direction:column;animation:fadeIn .3s}
+.cook-head{padding:18px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2a241e}
+.cook-head h2{color:var(--bg);font-style:italic}
+.cook-head .btn-ghost{color:var(--bg);border-color:#3a3128}
+.cook-head .btn-ghost:hover{background:#2a241e}
+.cook-body{flex:1;overflow-y:auto;padding:32px 28px;max-width:780px;margin:0 auto;width:100%}
+.cook-step-num{font-family:var(--display);font-size:1rem;color:var(--gold);text-transform:uppercase;letter-spacing:.2em;margin-bottom:12px}
+.cook-step-text{font-family:var(--display);font-size:1.8rem;font-weight:400;line-height:1.3;color:var(--bg)}
+.cook-step-text .timer-trigger{background:var(--gold);color:var(--ink);padding:3px 12px;border-radius:100px;font-size:1.2rem;font-weight:500;cursor:pointer;display:inline-block}
+.cook-nav{padding:18px 24px;display:flex;justify-content:space-between;border-top:1px solid #2a241e;gap:10px}
+.cook-nav .btn{background:#2a241e;border-color:#3a3128;color:var(--bg)}
+.cook-nav .btn:hover{background:#3a3128}
+.cook-progress{display:flex;justify-content:center;gap:6px;padding:12px}
+.cook-progress span{width:30px;height:3px;border-radius:100px;background:#2a241e;transition:all .3s}
+.cook-progress span.done{background:var(--gold)}
+.cook-progress span.current{background:var(--bg);width:42px}
+
+/* timers panel */
+#timers-panel{position:fixed;right:18px;bottom:90px;z-index:400;display:flex;flex-direction:column;gap:8px;max-width:240px}
+.timer-card{background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:var(--r-md);box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;animation:slideUp .25s}
+.timer-card.ringing{background:var(--terra);animation:ringPulse 1s infinite}
+@keyframes ringPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.timer-card .t-time{font-family:var(--display);font-size:1.4rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.timer-card .t-label{font-size:.72rem;color:#bdb6ad;margin-top:2px}
+.timer-card .t-x{margin-left:auto;color:#bdb6ad;font-size:1.1rem;cursor:pointer;padding:2px 6px}
+
+/* ============================================================
+   ZAKUPY
+   ============================================================ */
+.shop-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:12px}
+.shop-aisles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.aisle{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px}
+.aisle-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.aisle-icon{font-size:1.3rem}
+.aisle-name{font-family:var(--display);font-size:1.05rem;font-weight:600;flex:1}
+.aisle-count{font-size:.78rem;color:var(--ink-3)}
+.shop-list{list-style:none;padding:0;margin:0}
+.shop-list li{padding:8px 0;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);transition:opacity .2s}
+.shop-list li:last-child{border-bottom:none}
+.shop-list li.checked{opacity:.45}
+.shop-list li.checked .item-name{text-decoration:line-through}
+.checkbox{width:20px;height:20px;border:2px solid var(--line-2);border-radius:5px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;background:var(--paper)}
+.checkbox.checked{background:var(--olive);border-color:var(--olive);color:#fff}
+.checkbox.checked::after{content:'✓';font-size:.85rem;font-weight:700}
+.item-name{flex:1;font-size:.92rem}
+.item-amount{color:var(--ink-3);font-size:.84rem;font-variant-numeric:tabular-nums}
+.item-x{color:var(--ink-3);font-size:1rem;padding:0 4px;cursor:pointer}
+.item-x:hover{color:var(--danger)}
+
+/* ============================================================
+   SPIŻARNIA
+   ============================================================ */
+.pantry-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.pantry-item{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:14px}
+.pantry-item.expiring{border-color:var(--gold);background:linear-gradient(0deg,#FBF4E5,var(--paper))}
+.pantry-item.expired{border-color:var(--danger);background:var(--danger-soft)}
+.pi-name{font-weight:600;font-size:.95rem;margin-bottom:4px}
+.pi-meta{font-size:.78rem;color:var(--ink-3);display:flex;justify-content:space-between;margin-top:6px}
+.pi-cat{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-3)}
+.pantry-tabs{display:flex;gap:4px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.pantry-tabs button{padding:10px 18px;font-weight:500;color:var(--ink-3);border-bottom:2px solid transparent;margin-bottom:-1px}
+.pantry-tabs button.active{color:var(--ink);border-bottom-color:var(--olive)}
+
+/* ============================================================
+   USTAWIENIA
+   ============================================================ */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px}
+@media (max-width:720px){.settings-grid{grid-template-columns:1fr}}
+
+/* ============================================================
+   EMPTY STATES
+   ============================================================ */
+.empty{text-align:center;padding:60px 20px;color:var(--ink-3)}
+.empty .icon{font-size:3rem;margin-bottom:12px;opacity:.4}
+.empty h3{font-family:var(--display);font-style:italic;color:var(--ink-2);margin-bottom:6px;font-weight:400}
+
+/* ============================================================
+   AI FEATURES
+   ============================================================ */
+.ai-btn{background:linear-gradient(135deg,#4A5D3A,#6B8156);color:#fff;border-color:transparent}
+.ai-btn:hover{background:linear-gradient(135deg,#3A4A2D,#4A5D3A);border-color:transparent}
+
+/* spinner */
+.ai-spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle}
+.ai-spin.dark{border-color:rgba(26,22,18,.15);border-top-color:var(--olive)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.ai-loading-box{text-align:center;padding:40px 20px;color:var(--ink-3)}
+.ai-loading-box .ai-spin.dark{width:32px;height:32px;border-width:3px;margin-bottom:12px}
+
+/* photo upload zone */
+.photo-drop{
+  border:2px dashed var(--line-2);border-radius:var(--r-lg);
+  padding:32px;text-align:center;cursor:pointer;
+  transition:all .2s;background:var(--bg-2);
+  position:relative;overflow:hidden;
+}
+.photo-drop:hover,.photo-drop.drag-over{border-color:var(--olive);background:var(--olive-soft)}
+.photo-drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.photo-drop .pd-icon{font-size:2.6rem;margin-bottom:8px;display:block}
+.photo-drop .pd-text{font-family:var(--display);font-size:1.05rem;font-style:italic;color:var(--ink-2)}
+.photo-drop .pd-hint{font-size:.8rem;color:var(--ink-3);margin-top:4px}
+.photo-preview{max-width:100%;border-radius:var(--r-md);margin:12px 0;max-height:220px;object-fit:cover}
+
+/* AI detected products list */
+.detected-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.detected-list li{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bg-2);border-radius:var(--r-md);border:1px solid var(--line)}
+.detected-list li .dl-name{flex:1;font-weight:500}
+.detected-list li .dl-amount{font-size:.82rem;color:var(--ink-3)}
+.detected-list li input[type=checkbox]{width:18px;height:18px;accent-color:var(--olive);flex-shrink:0}
+
+/* substitution cards */
+.sub-card{padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg);margin-bottom:10px}
+.sub-card:last-child{margin-bottom:0}
+.sub-name{font-weight:600;font-size:1rem;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.sub-reason{font-size:.84rem;color:var(--olive);margin-bottom:4px}
+.sub-ratio{font-size:.78rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.sub-note{font-size:.78rem;color:var(--ink-2);margin-top:4px;font-style:italic}
+.ing-sub-btn{background:transparent;border:none;color:var(--ink-3);padding:0 4px;font-size:.9rem;cursor:pointer;transition:color .15s;flex-shrink:0}
+.ing-sub-btn:hover{color:var(--olive)}
+
+/* cook mode ingredient panel */
+.cook-ings-panel{
+  background:#1a1410;border-bottom:1px solid #2a241e;
+  padding:12px 24px;display:none;flex-wrap:wrap;gap:8px;
+  max-height:180px;overflow-y:auto;
+}
+.cook-ings-panel.visible{display:flex}
+.cook-ing-chip{background:#2a241e;color:#d4c9bc;padding:5px 12px;border-radius:100px;font-size:.82rem;display:flex;gap:6px}
+.cook-ing-chip .ci-name{color:#e8dfd4}
+.cook-ing-chip .ci-amt{color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* recipe source tag */
+.source-tag{display:inline-flex;align-items:center;gap:4px;background:var(--terra-soft);color:var(--terra);padding:3px 10px;border-radius:100px;font-size:.72rem;font-weight:500}
+
+/* ingredient filter pill */
+.ing-filter-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ing-filter-pill{display:inline-flex;align-items:center;gap:6px;background:var(--olive);color:#fff;padding:4px 12px;border-radius:100px;font-size:.8rem;font-weight:500}
+.ing-filter-pill button{color:rgba(255,255,255,.7);font-size:1rem;padding:0;line-height:1}
+.ing-filter-pill button:hover{color:#fff}
+
+/* online recipe candidate cards */
+.online-recipe-card{padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-md);cursor:pointer;transition:all .2s;margin-bottom:8px;background:var(--paper)}
+.online-recipe-card:hover{border-color:var(--olive);background:var(--olive-soft);transform:translateX(3px)}
+.orc-name{font-weight:600;font-family:var(--display);font-size:1.05rem}
+.orc-meta{display:flex;gap:10px;font-size:.78rem;color:var(--ink-3);margin-top:4px}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1100px){
+  .week-grid{grid-template-columns:repeat(7,minmax(140px,1fr));overflow-x:auto;padding-bottom:8px}
+}
+@media (max-width:768px){
+  main{padding:16px 16px 80px}
+  header.topbar{padding:14px 16px 8px}
+  footer.statusbar{padding:8px 16px}
+  h1{font-size:1.9rem}
+  .kcal-stats{grid-template-columns:repeat(2,1fr)}
+  .recipe-grid{grid-template-columns:1fr 1fr}
+  .recipes-head,.shop-head,.planer-head{flex-direction:column;align-items:stretch}
+  .modal{max-height:95vh}
+  .modal-foot{flex-wrap:wrap}
+}
+@media (max-width:480px){
+  .recipe-grid{grid-template-columns:1fr}
+  .pantry-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark">Kuchnia<em>Pro</em></span>
+      <span class="tag">Cucina · Spesa · Dispensa</span>
+    </div>
+    <nav class="tabs" id="nav-tabs">
+      <button data-view="planer" class="active">📅 Planer</button>
+      <button data-view="przepisy">📖 Przepisy</button>
+      <button data-view="zakupy">🛒 Zakupy</button>
+      <button data-view="spizarnia">🥫 Spiżarnia</button>
+      <button data-view="ustawienia">⚙️ Ustawienia</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- views are injected here -->
+  </main>
+
+  <footer class="statusbar">
+    <span><span class="dot"></span><span id="status-text">Lokalna baza · IndexedDB v1</span></span>
+    <span id="status-counts">—</span>
+  </footer>
+</div>
+
+<div id="modal-root"></div>
+<div id="toasts"></div>
+<div id="timers-panel"></div>
+
+<script>
+/* ============================================================
+   KuchniaPro — application logic
+   ------------------------------------------------------------
+   Architektura:
+   - Monolityczny SPA, vanilla JS
+   - IndexedDB v1 (5 stores)
+   - State w pamięci, persystencja przy mutacjach
+   - Routing przez data-view (bez hash-nav)
+   ============================================================ */
+
+/* ---------- 1. STAŁE ---------- */
+const DB_NAME = 'KuchniaPro';
+const DB_VERSION = 1;
+const STORES = ['recipes','mealPlans','pantry','shopping','settings'];
+
+const SLOTS = [
+  {id:'sniadanie',  label:'Śniadanie',  kcalMax:500, icon:'🥐'},
+  {id:'obiad',      label:'Obiad',      kcalMax:500, icon:'🍽'},
+  {id:'kolacja',    label:'Kolacja',    kcalMax:400, icon:'🌙'},
+  {id:'przekaska',  label:'Przekąska',  kcalMax:200, icon:'🍎'},
+];
+
+const AISLES = [
+  {id:'warzywa',  name:'Warzywa i owoce', icon:'🥬'},
+  {id:'mieso',    name:'Mięso i ryby',    icon:'🥩'},
+  {id:'nabial',   name:'Nabiał i jaja',   icon:'🥛'},
+  {id:'pieczywo', name:'Pieczywo',        icon:'🥖'},
+  {id:'sucha',    name:'Sucha spiżarnia', icon:'🌾'},
+  {id:'mrozonki', name:'Mrożonki',        icon:'🧊'},
+  {id:'inne',     name:'Pozostałe',       icon:'🛒'},
+];
+
+const ALLERGENS = ['gluten','laktoza','jaja','orzechy','soja','ryby','skorupiaki'];
+const DIETS = ['weganskie','wegetarianskie','bezglutenowe','keto','niskokaloryczne'];
+
+/* ---------- 2. UTILITY ---------- */
+const $ = (sel,p=document) => p.querySelector(sel);
+const $$ = (sel,p=document) => [...p.querySelectorAll(sel)];
+const uid = () => 'id-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+const fmtDate = d => d.toISOString().slice(0,10);
+const parseDate = s => new Date(s+'T00:00:00');
+const dayMs = 86400000;
+const today = () => { const d=new Date(); d.setHours(0,0,0,0); return d; };
+const monday = (d) => { const x=new Date(d); const day=x.getDay()||7; if(day!==1) x.setDate(x.getDate()-(day-1)); x.setHours(0,0,0,0); return x; };
+const DOW_PL = ['pon','wt','śr','czw','pt','sob','niedz'];
+const MONTHS_PL = ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+
+function escapeHTML(s){
+  return String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function toast(msg, type='') {
+  const el = document.createElement('div');
+  el.className = 'toast '+type;
+  el.textContent = msg;
+  $('#toasts').appendChild(el);
+  setTimeout(()=>{ el.style.transition='opacity .3s'; el.style.opacity='0'; setTimeout(()=>el.remove(),300); }, 2800);
+}
+
+/* ---------- 3. INDEXEDDB WRAPPER ---------- */
+const DB = {
+  db:null,
+  async open(){
+    return new Promise((resolve,reject)=>{
+      const req = indexedDB.open(DB_NAME, DB_VERSION);
+      req.onupgradeneeded = e => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains('recipes'))    db.createObjectStore('recipes',{keyPath:'id'});
+        if (!db.objectStoreNames.contains('mealPlans'))  db.createObjectStore('mealPlans',{keyPath:'id'});
+        if (!db.objectStoreNames.contains('pantry'))     db.createObjectStore('pantry',{keyPath:'id'});
+        if (!db.objectStoreNames.contains('shopping'))   db.createObjectStore('shopping',{keyPath:'id'});
+        if (!db.objectStoreNames.contains('settings'))   db.createObjectStore('settings',{keyPath:'id'});
+      };
+      req.onsuccess = e => { this.db = e.target.result; resolve(this.db); };
+      req.onerror = e => reject(e);
+    });
+  },
+  tx(store, mode='readonly'){ return this.db.transaction(store,mode).objectStore(store); },
+  getAll(store){
+    return new Promise((res,rej)=>{
+      const r = this.tx(store).getAll();
+      r.onsuccess = ()=>res(r.result||[]);
+      r.onerror = e=>rej(e);
+    });
+  },
+  put(store,obj){
+    return new Promise((res,rej)=>{
+      const r = this.tx(store,'readwrite').put(obj);
+      r.onsuccess = ()=>res(obj);
+      r.onerror = e=>rej(e);
+    });
+  },
+  delete(store,id){
+    return new Promise((res,rej)=>{
+      const r = this.tx(store,'readwrite').delete(id);
+      r.onsuccess = ()=>res();
+      r.onerror = e=>rej(e);
+    });
+  },
+  clear(store){
+    return new Promise((res,rej)=>{
+      const r = this.tx(store,'readwrite').clear();
+      r.onsuccess = ()=>res();
+      r.onerror = e=>rej(e);
+    });
+  }
+};
+
+/* ---------- 4. STATE ---------- */
+const state = {
+  view: 'planer',
+  recipes: [],
+  mealPlans: [],
+  pantry: [],
+  shopping: [],
+  settings: {
+    id:'main',
+    kcalLimitDay: 1800,
+    kcalLimitObiad: 500,
+    kcalLimitKolacja: 400,
+    allergens: [],
+    diet: '',
+    expiryAlert: 3,
+    apiKey: '',
+    geminiModel: 'gemini-2.5-flash-lite',
+  },
+  currentWeek: monday(today()),
+  selectedDay: fmtDate(today()),
+  recipeFilter: { search:'', category:'wszystkie', ingredient:'' },
+  pantryView: 'wszystko',
+};
+
+async function loadAll(){
+  state.recipes   = await DB.getAll('recipes');
+  state.mealPlans = await DB.getAll('mealPlans');
+  state.pantry    = await DB.getAll('pantry');
+  state.shopping  = await DB.getAll('shopping');
+  const settings  = await DB.getAll('settings');
+  if (settings.length) state.settings = {...state.settings, ...settings[0]};
+}
+
+/* ---------- 5. SEED (przykładowe przepisy) ---------- */
+const SEED_RECIPES = [
+  {
+    name:'Owsianka jaglana z borówkami',
+    category:'sniadanie', servings:1, calories:380, time:15,
+    tags:['wegetarianskie','bezglutenowe'],
+    ingredients:[
+      {name:'kasza jaglana', amount:60, unit:'g', aisle:'sucha'},
+      {name:'mleko owsiane', amount:200, unit:'ml', aisle:'nabial'},
+      {name:'borówki', amount:80, unit:'g', aisle:'warzywa'},
+      {name:'miód', amount:10, unit:'g', aisle:'sucha'},
+      {name:'migdały płatki', amount:10, unit:'g', aisle:'sucha'},
+    ],
+    steps:[
+      'Kaszę jaglaną przepłucz na sicie pod gorącą wodą — usunie to gorzki posmak.',
+      'Wlej do garnka mleko owsiane, dodaj kaszę i gotuj na małym ogniu przez 12 minut.',
+      'Po ugotowaniu przełóż do miski, dodaj borówki, polej miodem, posyp migdałami.',
+    ],
+  },
+  {
+    name:'Kurczak teriyaki z ryżem',
+    category:'obiad', servings:2, calories:480, time:30,
+    tags:['niskokaloryczne'],
+    ingredients:[
+      {name:'pierś z kurczaka', amount:300, unit:'g', aisle:'mieso'},
+      {name:'ryż basmati', amount:120, unit:'g', aisle:'sucha'},
+      {name:'sos sojowy', amount:40, unit:'ml', aisle:'sucha'},
+      {name:'miód', amount:20, unit:'g', aisle:'sucha'},
+      {name:'imbir świeży', amount:10, unit:'g', aisle:'warzywa'},
+      {name:'czosnek', amount:2, unit:'ząbki', aisle:'warzywa'},
+      {name:'sezam', amount:10, unit:'g', aisle:'sucha'},
+      {name:'olej', amount:15, unit:'ml', aisle:'sucha'},
+    ],
+    steps:[
+      'Ryż wsyp do garnka, zalej 240 ml wody, dodaj szczyptę soli i gotuj 15 minut pod przykryciem.',
+      'Pierś pokrój w paski. Imbir i czosnek zetrzyj na tarce.',
+      'Rozgrzej olej na patelni, smaż kurczaka 6 minut do złotego koloru.',
+      'Wlej sos sojowy z miodem, dodaj imbir i czosnek. Duś 4 minuty aż sos zgęstnieje.',
+      'Podawaj na ryżu, posyp sezamem.',
+    ],
+  },
+  {
+    name:'Sałatka z grillowanymi krewetkami',
+    category:'kolacja', servings:1, calories:340, time:20,
+    tags:['niskokaloryczne'],
+    ingredients:[
+      {name:'krewetki obrane', amount:150, unit:'g', aisle:'mrozonki'},
+      {name:'mix sałat', amount:80, unit:'g', aisle:'warzywa'},
+      {name:'awokado', amount:0.5, unit:'szt', aisle:'warzywa'},
+      {name:'pomidorki koktajlowe', amount:100, unit:'g', aisle:'warzywa'},
+      {name:'oliwa z oliwek', amount:15, unit:'ml', aisle:'sucha'},
+      {name:'cytryna', amount:0.5, unit:'szt', aisle:'warzywa'},
+      {name:'czosnek', amount:1, unit:'ząbek', aisle:'warzywa'},
+    ],
+    steps:[
+      'Krewetki rozmroź, osusz, skrop oliwą, dopraw solą i czosnkiem.',
+      'Grilluj na rozgrzanej patelni 2 minuty z każdej strony.',
+      'Sałaty rozłóż na talerzu, dodaj pokrojone awokado i pomidorki.',
+      'Ułóż krewetki, skrop sokiem z cytryny i pozostałą oliwą.',
+    ],
+  },
+  {
+    name:'Hummus z pieczywem chrupkim',
+    category:'przekaska', servings:2, calories:180, time:10,
+    tags:['weganskie','wegetarianskie'],
+    ingredients:[
+      {name:'cieciorka z puszki', amount:200, unit:'g', aisle:'sucha'},
+      {name:'tahini', amount:30, unit:'g', aisle:'sucha'},
+      {name:'cytryna', amount:0.5, unit:'szt', aisle:'warzywa'},
+      {name:'czosnek', amount:1, unit:'ząbek', aisle:'warzywa'},
+      {name:'oliwa', amount:20, unit:'ml', aisle:'sucha'},
+      {name:'pieczywo chrupkie', amount:40, unit:'g', aisle:'pieczywo'},
+    ],
+    steps:[
+      'Cieciorkę odsącz, zachowując 2 łyżki zalewy.',
+      'Włóż wszystko do blendera (poza pieczywem), miksuj 90 sekund na gładką masę.',
+      'Przełóż do miseczki, polej oliwą i podawaj z pieczywem.',
+    ],
+  },
+  {
+    name:'Pieczony łosoś z brokułem',
+    category:'obiad', servings:2, calories:460, time:25,
+    tags:['niskokaloryczne','bezglutenowe','keto'],
+    ingredients:[
+      {name:'filet z łososia', amount:300, unit:'g', aisle:'mieso'},
+      {name:'brokuł', amount:400, unit:'g', aisle:'warzywa'},
+      {name:'oliwa', amount:25, unit:'ml', aisle:'sucha'},
+      {name:'cytryna', amount:1, unit:'szt', aisle:'warzywa'},
+      {name:'czosnek', amount:3, unit:'ząbki', aisle:'warzywa'},
+      {name:'koperek', amount:5, unit:'g', aisle:'warzywa'},
+    ],
+    steps:[
+      'Piekarnik nagrzej do 200°C.',
+      'Łososia ułóż na blaszce, skrop oliwą, posyp czosnkiem i koperkiem, połóż plastry cytryny.',
+      'Brokuł podziel na różyczki, ułóż obok łososia, skrop oliwą.',
+      'Piecz 18 minut. Łosoś powinien lekko się rozpadać przy nacisku widelcem.',
+    ],
+  },
+  {
+    name:'Tosty z awokado i jajkiem',
+    category:'sniadanie', servings:1, calories:420, time:12,
+    tags:['wegetarianskie'],
+    ingredients:[
+      {name:'chleb pełnoziarnisty', amount:80, unit:'g', aisle:'pieczywo'},
+      {name:'awokado', amount:1, unit:'szt', aisle:'warzywa'},
+      {name:'jaja', amount:2, unit:'szt', aisle:'nabial'},
+      {name:'cytryna', amount:0.25, unit:'szt', aisle:'warzywa'},
+      {name:'chili w płatkach', amount:1, unit:'g', aisle:'sucha'},
+      {name:'oliwa', amount:5, unit:'ml', aisle:'sucha'},
+    ],
+    steps:[
+      'Jaja wbij na patelnię z odrobiną oliwy, smaż 4 minuty na sadzone.',
+      'Awokado rozgnieć widelcem z sokiem z cytryny i szczyptą soli.',
+      'Chleb opiecz w tosterze. Posmaruj awokado, ułóż jajko, posyp chili.',
+    ],
+  },
+];
+
+/* ---------- 5b. AI MODULE (Google Gemini API) ---------- */
+const AI = {
+  get MODEL(){ return state.settings.geminiModel || 'gemini-2.5-flash-lite'; },
+
+  /* Główna metoda wywołania Gemini API */
+  async call(parts, systemPrompt){
+    const key = state.settings.apiKey;
+    if (!key) throw new Error('Brak klucza Gemini API. Dodaj go w Ustawienia → Integracja AI.');
+
+    const body = {
+      contents: [{ parts }],
+      generationConfig: {
+        temperature: 0.7,
+        responseMimeType: 'application/json'
+      }
+    };
+    if (systemPrompt) body.systemInstruction = { parts: [{ text: systemPrompt }] };
+
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${this.MODEL}:generateContent?key=${encodeURIComponent(key)}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    if (!res.ok){
+      let msg = `HTTP ${res.status}`;
+      try {
+        const e = await res.json();
+        msg = e.error?.message || msg;
+        // czytelny komunikat dla quota exceeded
+        if (msg.includes('quota') || msg.includes('Quota') || msg.includes('limit: 0')){
+          msg = `Przekroczono limit modelu ${this.MODEL}. Spróbuj zmienić model na gemini-1.5-flash w Ustawienia → Integracja AI.`;
+        }
+      } catch(ex){}
+      throw new Error(msg);
+    }
+    const data = await res.json();
+    if (data.error) throw new Error(data.error.message);
+    return data;
+  },
+
+  /* Wyciąga tekst z odpowiedzi Gemini */
+  getText(data){
+    return data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+  },
+
+  /* Pobiera listę modeli dostępnych dla danego klucza API */
+  async listModels(){
+    const key = state.settings.apiKey;
+    if (!key) throw new Error('Brak klucza Gemini API.');
+    const url = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}&pageSize=100`;
+    const res = await fetch(url);
+    if (!res.ok){
+      let msg = `HTTP ${res.status}`;
+      try { const e = await res.json(); msg = e.error?.message || msg; } catch(ex){}
+      throw new Error(msg);
+    }
+    const data = await res.json();
+    // tylko modele wspierające generateContent
+    return (data.models||[])
+      .filter(m => (m.supportedGenerationMethods||[]).includes('generateContent'))
+      .map(m => ({
+        name: m.name.replace(/^models\//,''),
+        displayName: m.displayName || m.name,
+        description: m.description || '',
+        inputTokenLimit: m.inputTokenLimit,
+        outputTokenLimit: m.outputTokenLimit,
+      }))
+      // sortowanie: najpierw nowsze (3.x → 2.5 → 2.0 → 1.5)
+      .sort((a,b)=>{
+        const v = s => (s.match(/(\d+)\.(\d+)/) || [0,0,0]).slice(1).map(Number);
+        const [aMaj,aMin] = v(a.name);
+        const [bMaj,bMin] = v(b.name);
+        if (aMaj!==bMaj) return bMaj-aMaj;
+        if (aMin!==bMin) return bMin-aMin;
+        return a.name.localeCompare(b.name);
+      });
+  },
+
+  /* Czyści i parsuje JSON z odpowiedzi */
+  parseJSON(text){
+    const clean = text.replace(/```json\s*/g,'').replace(/```\s*/g,'').trim();
+    return JSON.parse(clean);
+  },
+
+  /* Parsuje surowy tekst przepisu (z internetu / książki) → JSON */
+  async parseRecipeText(rawText){
+    const sys = `Jesteś ekspertem kulinarnym i dietetykiem. Przeanalizuj tekst przepisu i zwróć TYLKO czysty JSON:
+{
+  "name": "Nazwa",
+  "category": "obiad",
+  "servings": 4,
+  "calories": 500,
+  "time": 30,
+  "tags": ["niskokaloryczne"],
+  "source": "skąd pochodzi przepis",
+  "ingredients": [{"name":"składnik","amount":100,"unit":"g","aisle":"warzywa"}],
+  "steps": ["Krok 1..."]
+}
+category: sniadanie|obiad|kolacja|przekaska
+aisle: warzywa|mieso|nabial|pieczywo|sucha|mrozonki|inne
+Jeśli kalorii brak — oszacuj na podstawie składników. Wyciągnij WSZYSTKIE składniki i kroki z tekstu.`;
+    const data = await this.call([{ text: rawText }], sys);
+    return this.parseJSON(this.getText(data));
+  },
+
+  /* Rozpoznaje produkty ze zdjęcia → lista do spiżarni */
+  async scanPhoto(base64, mimeType){
+    const sys = `Jesteś ekspertem od rozpoznawania produktów spożywczych na zdjęciach. Zidentyfikuj WSZYSTKIE widoczne produkty spożywcze. Zwróć TYLKO czysty JSON:
+[{"name":"polska nazwa produktu","quantity":1,"unit":"szt","aisle":"warzywa|mieso|nabial|pieczywo|sucha|mrozonki|inne"}]
+Szacuj ilości i jednostki na podstawie widocznych opakowań. Używaj polskich nazw.`;
+    const data = await this.call([
+      { inline_data: { mime_type: mimeType, data: base64 } },
+      { text: 'Zidentyfikuj wszystkie produkty spożywcze na zdjęciu i zwróć JSON.' }
+    ], sys);
+    return this.parseJSON(this.getText(data));
+  },
+
+  /* Proponuje zamienniki składnika — zdrowsze i bardziej sycące */
+  async suggestSubstitutes(ingName, recipeName){
+    const sys = `Jesteś dietetykiem i kucharzem z wykształceniem kulinarnym. Zaproponuj MAKSYMALNIE 3 zamienniki składnika zachowujące walory smakowe i teksturę potrawy, ale korzystniejsze zdrowotnie lub kaloryczne. Zwróć TYLKO czysty JSON:
+[{"name":"zamiennik","reason":"korzyść zdrowotna/kaloryczna","ratio":"np. 1:1 lub 80g zamiast 100g","note":"wskazówka przygotowania"}]`;
+    const data = await this.call([{
+      text: `Składnik: ${ingName}\nPrzepis: ${recipeName||'ogólny'}\nZaproponuj zdrowsze zamienniki zachowujące smak.`
+    }], sys);
+    return this.parseJSON(this.getText(data));
+  },
+
+  /* Wyszukuje przepisy z bazy wiedzy Gemini */
+  async searchRecipes(query){
+    const sys = `Jesteś wybitnym kucharzem z doświadczeniem w kuchniach świata i autorem książek kulinarnych. Zaproponuj 5 różnorodnych, profesjonalnych przepisów pasujących do zapytania. Każdy przepis musi mieć dokładne gramatury składników. Zwróć TYLKO czysty JSON:
+[{
+  "name":"Nazwa",
+  "category":"obiad",
+  "servings":2,
+  "calories":400,
+  "time":30,
+  "tags":["tag"],
+  "source":"Kuchnia włoska / Jamie Oliver / Monika Mrozowska",
+  "ingredients":[{"name":"składnik","amount":100,"unit":"g","aisle":"warzywa"}],
+  "steps":["Krok 1...","Krok 2..."]
+}]`;
+    const data = await this.call([{
+      text: `Przepisy na: ${query}. Podaj 5 pełnych profesjonalnych przepisów z dokładnymi gramaturami.`
+    }], sys);
+    return this.parseJSON(this.getText(data));
+  },
+
+  /* Generuje przepisy na cały miesiąc wg preferencji */
+  async generateMonthPlan(prefs){
+    const sys = `Jesteś nutritionistą i planistą posiłków. Wygeneruj 28 różnorodnych przepisów (7 śniadań, 10 obiadów, 7 kolacji, 4 przekąski) tworzących zbilansowany plan miesięczny. Każdy przepis musi mieć pełne składniki z gramaturami i szczegółowe kroki. Zwróć TYLKO czysty JSON jako tablicę przepisów.`;
+    const data = await this.call([{
+      text: `Preferencje: ${prefs}\nWygeneruj 28 różnorodnych przepisów na cały miesiąc z dokładnymi gramaturami.`
+    }], sys);
+    return this.parseJSON(this.getText(data));
+  }
+};
+
+
+async function seedIfEmpty(){
+  if (state.recipes.length === 0) {
+    for (const r of SEED_RECIPES) {
+      const obj = { id:uid(), createdAt:Date.now(), ...r };
+      await DB.put('recipes', obj);
+      state.recipes.push(obj);
+    }
+    toast('Dodano 6 przepisów startowych', 'olive');
+  }
+}
+
+/* ---------- 6. RENDERING — VIEWS ---------- */
+function render(){
+  const main = $('#main');
+  $$('#nav-tabs button').forEach(b=>b.classList.toggle('active', b.dataset.view===state.view));
+  switch(state.view){
+    case 'planer':     main.innerHTML = viewPlaner(); afterPlaner(); break;
+    case 'przepisy':   main.innerHTML = viewRecipes(); afterRecipes(); break;
+    case 'zakupy':     main.innerHTML = viewShopping(); afterShopping(); break;
+    case 'spizarnia':  main.innerHTML = viewPantry(); afterPantry(); break;
+    case 'ustawienia': main.innerHTML = viewSettings(); afterSettings(); break;
+  }
+  updateStatusBar();
+}
+
+function updateStatusBar(){
+  const c = `${state.recipes.length} przepisów · ${state.mealPlans.length} zaplanowanych · ${state.pantry.length} w spiżarni · ${state.shopping.length} na liście`;
+  $('#status-counts').textContent = c;
+}
+
+/* ===========================================================
+   VIEW: PLANER
+   =========================================================== */
+function viewPlaner(){
+  const wkStart = state.currentWeek;
+  const wkEnd = new Date(wkStart.getTime() + 6*dayMs);
+  const wkLabel = `${wkStart.getDate()} ${MONTHS_PL[wkStart.getMonth()]} – ${wkEnd.getDate()} ${MONTHS_PL[wkEnd.getMonth()]} ${wkEnd.getFullYear()}`;
+  const days = [];
+  for (let i=0;i<7;i++) days.push(new Date(wkStart.getTime()+i*dayMs));
+  const todayStr = fmtDate(today());
+
+  const dayCols = days.map((d, i) => {
+    const ds = fmtDate(d);
+    const isToday = ds === todayStr;
+    const slots = SLOTS.map(slot => {
+      const plan = state.mealPlans.find(p=>p.date===ds && p.slot===slot.id);
+      const recipe = plan ? state.recipes.find(r=>r.id===plan.recipeId) : null;
+      const kcal = recipe ? Math.round(recipe.calories * (plan.servings||1) / (recipe.servings||1)) : 0;
+      return `
+        <div class="slot ${plan?'':'empty'}" data-type="${slot.id}" data-date="${ds}" data-slot="${slot.id}">
+          <div class="slot-name">${slot.icon} ${slot.label}</div>
+          <div class="slot-recipe ${plan?'':'placeholder'}">${plan ? escapeHTML(recipe?.name||'(usunięty przepis)') : '+ dodaj'}</div>
+          ${plan ? `<div class="slot-meta">${kcal} kcal · ${plan.servings} ${plan.servings===1?'porcja':'porcje'}</div>`:''}
+        </div>`;
+    }).join('');
+
+    const dayKcal = state.mealPlans
+      .filter(p=>p.date===ds)
+      .reduce((sum,p)=>{
+        const r = state.recipes.find(x=>x.id===p.recipeId);
+        return r ? sum + Math.round(r.calories * (p.servings||1) / (r.servings||1)) : sum;
+      },0);
+    const limit = state.settings.kcalLimitDay;
+    const kcalCls = dayKcal===0?'':(dayKcal>limit?'over':(dayKcal<limit*0.7?'under':''));
+
+    return `
+      <div class="day-col ${isToday?'today':''}" data-date="${ds}">
+        <div class="day-head">
+          <div class="dow">${DOW_PL[i]}</div>
+          <div class="dnum">${d.getDate()}</div>
+        </div>
+        <div class="day-slots">${slots}</div>
+        <div class="day-foot">
+          <span class="muted">kcal</span>
+          <span class="kcal-num ${kcalCls}">${dayKcal} <span class="muted" style="font-weight:400">/ ${limit}</span></span>
+        </div>
+      </div>`;
+  }).join('');
+
+  // wybrany dzień — szczegóły
+  const sel = state.selectedDay;
+  const selDate = parseDate(sel);
+  const selPlans = state.mealPlans.filter(p=>p.date===sel);
+  const macros = selPlans.reduce((m,p)=>{
+    const r = state.recipes.find(x=>x.id===p.recipeId);
+    if (!r) return m;
+    const factor = (p.servings||1) / (r.servings||1);
+    m.kcal += Math.round((r.calories||0)*factor);
+    return m;
+  }, {kcal:0});
+
+  const limit = state.settings.kcalLimitDay;
+  const pct = Math.min(100, (macros.kcal/limit)*100);
+  const overPct = macros.kcal/limit > 1;
+
+  return `
+    <div class="planer-head">
+      <div>
+        <div class="eyebrow">Tydzień</div>
+        <h1>Planer kulinarny</h1>
+      </div>
+      <div class="week-nav">
+        <button class="btn btn-icon" id="btn-week-prev" title="Poprzedni tydzień">‹</button>
+        <span class="week-label">${wkLabel}</span>
+        <button class="btn btn-icon" id="btn-week-next" title="Następny tydzień">›</button>
+        <button class="btn btn-sm" id="btn-week-today">Dziś</button>
+        <button class="btn btn-olive btn-sm" id="btn-gen-shopping">🛒 Generuj listę</button>
+      </div>
+    </div>
+
+    <div class="week-grid">${dayCols}</div>
+
+    <div class="day-detail card card-elev">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:8px">
+        <div>
+          <div class="eyebrow">Wybrany dzień</div>
+          <h2 class="italic">${DOW_PL[(selDate.getDay()||7)-1]}, ${selDate.getDate()} ${MONTHS_PL[selDate.getMonth()]}</h2>
+        </div>
+        <div class="muted" style="font-size:.85rem">Kliknij dowolny slot powyżej, aby przypisać posiłek</div>
+      </div>
+
+      <div class="kcal-bar-wrap">
+        <div style="display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:6px">
+          <span><strong>${macros.kcal}</strong> / ${limit} kcal</span>
+          <span class="muted">${overPct ? '⚠ Przekroczono limit' : (macros.kcal===0 ? 'Brak posiłków' : Math.round(pct)+'% dziennego limitu')}</span>
+        </div>
+        <div class="kcal-bar"><div class="kcal-bar-fill ${overPct?'over':''}" style="width:${pct}%"></div></div>
+      </div>
+
+      ${selPlans.length===0 ? `
+        <div class="empty">
+          <div class="icon">🍽</div>
+          <h3>Pusty dzień</h3>
+          <p>Wybierz slot na siatce powyżej, aby przypisać posiłek z bazy przepisów.</p>
+        </div>
+      `: `
+        <div style="display:flex;flex-direction:column;gap:8px">
+          ${selPlans.map(p=>{
+            const r = state.recipes.find(x=>x.id===p.recipeId);
+            const slot = SLOTS.find(s=>s.id===p.slot);
+            const kcal = r ? Math.round(r.calories*(p.servings||1)/(r.servings||1)) : 0;
+            return `<div style="display:flex;align-items:center;gap:14px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg)">
+              <span style="font-size:1.4rem">${slot?.icon||''}</span>
+              <div style="flex:1">
+                <div style="font-size:.72rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.12em">${slot?.label||''}</div>
+                <div style="font-weight:600">${escapeHTML(r?.name||'(brak)')}</div>
+                <div style="font-size:.78rem;color:var(--ink-3)">${kcal} kcal · ${p.servings} ${p.servings===1?'porcja':'porcje'}</div>
+              </div>
+              ${r?`<button class="btn btn-sm btn-olive" data-cook="${r.id}">▶ Gotuj</button>`:''}
+              <button class="btn btn-sm btn-ghost" data-unplan="${p.id}" title="Usuń z planu">✕</button>
+            </div>`;
+          }).join('')}
+        </div>
+      `}
+    </div>
+  `;
+}
+
+function afterPlaner(){
+  $('#btn-week-prev').onclick = ()=>{ state.currentWeek = new Date(state.currentWeek.getTime()-7*dayMs); render(); };
+  $('#btn-week-next').onclick = ()=>{ state.currentWeek = new Date(state.currentWeek.getTime()+7*dayMs); render(); };
+  $('#btn-week-today').onclick = ()=>{ state.currentWeek = monday(today()); state.selectedDay = fmtDate(today()); render(); };
+  $('#btn-gen-shopping').onclick = generateShoppingFromWeek;
+
+  $$('.slot').forEach(el=>{
+    el.onclick = ()=>{
+      state.selectedDay = el.dataset.date;
+      openSlotPicker(el.dataset.date, el.dataset.slot);
+    };
+  });
+  $$('.day-col').forEach(el=>{
+    el.addEventListener('click',e=>{
+      if (e.target.closest('.slot')) return;
+      state.selectedDay = el.dataset.date;
+      render();
+    });
+  });
+  $$('[data-cook]').forEach(b=>b.onclick = e=>{ e.stopPropagation(); openCookMode(b.dataset.cook); });
+  $$('[data-unplan]').forEach(b=>b.onclick = async e=>{
+    e.stopPropagation();
+    const id = b.dataset.unplan;
+    if (!confirm('Usunąć posiłek z planu?')) return;
+    state.mealPlans = state.mealPlans.filter(p=>p.id!==id);
+    await DB.delete('mealPlans', id);
+    toast('Usunięto z planu','olive');
+    render();
+  });
+}
+
+/* ===========================================================
+   SLOT PICKER MODAL
+   =========================================================== */
+function openSlotPicker(date, slotId){
+  const slot = SLOTS.find(s=>s.id===slotId);
+  const existing = state.mealPlans.find(p=>p.date===date && p.slot===slotId);
+  const filtered = state.recipes.filter(r=>{
+    if (!state.recipeFilter.search) return true;
+    return r.name.toLowerCase().includes(state.recipeFilter.search.toLowerCase());
+  });
+
+  const list = filtered.length===0 ? '<div class="empty"><div class="icon">📖</div><p>Brak przepisów. Dodaj je w zakładce Przepisy.</p></div>' :
+    filtered.map(r=>`
+      <div class="recipe-card" data-pick="${r.id}" style="cursor:pointer">
+        <div class="recipe-thumb"><span class="icon">${SLOTS.find(s=>s.id===r.category)?.icon||'🍴'}</span></div>
+        <div class="recipe-body">
+          <div class="recipe-name">${escapeHTML(r.name)}</div>
+          <div class="recipe-meta">
+            <span>${r.calories} kcal</span>
+            <span>${r.time} min</span>
+            <span>${r.servings} porcji</span>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+  showModal({
+    title:`${slot.icon} ${slot.label} · ${date}`,
+    body:`
+      <input type="search" id="slot-search" placeholder="Szukaj przepisu..." style="margin-bottom:14px">
+      <div class="recipe-grid" style="max-height:50vh;overflow-y:auto;gap:12px">${list}</div>
+      ${existing ? `<div class="divider"></div><button class="btn btn-danger" id="btn-unplan-modal">🗑 Usuń obecny posiłek z tego slotu</button>`:''}
+    `,
+    foot: `<button class="btn btn-ghost" data-close>Anuluj</button>`,
+    onMount: ()=>{
+      $('#slot-search').oninput = (e)=>{
+        state.recipeFilter.search = e.target.value;
+        // re-render modal
+        closeModal();
+        openSlotPicker(date, slotId);
+        setTimeout(()=>$('#slot-search').focus(),50);
+      };
+      if ($('#slot-search')) $('#slot-search').value = state.recipeFilter.search;
+
+      $$('[data-pick]').forEach(c=>{
+        c.onclick = async ()=>{
+          const recipeId = c.dataset.pick;
+          const recipe = state.recipes.find(r=>r.id===recipeId);
+          // jeśli istnieje, podmień
+          if (existing) {
+            existing.recipeId = recipeId;
+            existing.servings = recipe.servings;
+            await DB.put('mealPlans', existing);
+          } else {
+            const plan = { id:uid(), date, slot:slotId, recipeId, servings: recipe.servings };
+            state.mealPlans.push(plan);
+            await DB.put('mealPlans', plan);
+          }
+          state.recipeFilter.search = '';
+          closeModal();
+          toast(`Dodano: ${recipe.name}`,'olive');
+          render();
+        };
+      });
+
+      const btnUn = $('#btn-unplan-modal');
+      if (btnUn) btnUn.onclick = async ()=>{
+        if (!confirm('Usunąć posiłek z planu?')) return;
+        state.mealPlans = state.mealPlans.filter(p=>p.id!==existing.id);
+        await DB.delete('mealPlans', existing.id);
+        closeModal();
+        toast('Usunięto','olive');
+        render();
+      };
+    }
+  });
+}
+
+/* ===========================================================
+   VIEW: PRZEPISY
+   =========================================================== */
+function viewRecipes(){
+  const cat = state.recipeFilter.category;
+  const search = state.recipeFilter.search.toLowerCase();
+  const ing = state.recipeFilter.ingredient.toLowerCase();
+  const filtered = state.recipes.filter(r=>{
+    if (cat!=='wszystkie' && r.category!==cat) return false;
+    if (search && !r.name.toLowerCase().includes(search)) return false;
+    if (ing && !r.ingredients.some(i=>i.name.toLowerCase().includes(ing))) return false;
+    return true;
+  });
+
+  const cards = filtered.length===0
+    ? `<div class="empty" style="grid-column:1/-1"><div class="icon">📖</div><h3>Brak przepisów</h3><p>Dodaj przepis, zaimportuj tekst z internetu lub przeszukaj bazę AI.</p></div>`
+    : filtered.map(r=>{
+        const slot = SLOTS.find(s=>s.id===r.category);
+        return `
+          <div class="recipe-card" data-recipe="${r.id}">
+            <div class="recipe-thumb"><span class="icon">${slot?.icon||'🍴'}</span></div>
+            <div class="recipe-body">
+              <div class="recipe-name">${escapeHTML(r.name)}</div>
+              <div class="recipe-tags">
+                ${r.source ? `<span class="source-tag">📚 ${escapeHTML(r.source)}</span>`:''}
+                ${(r.tags||[]).slice(0,2).map(t=>`<span class="chip olive">${escapeHTML(t)}</span>`).join('')}
+              </div>
+              <div class="recipe-meta">
+                <span>${r.calories} kcal</span>
+                <span>${r.time} min</span>
+                <span>${r.servings} ${r.servings===1?'porcja':'porcji'}</span>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+  const ingPill = ing ? `<div class="ing-filter-wrap"><span class="ing-filter-pill">🥚 ${escapeHTML(ing)}<button id="btn-clear-ing">×</button></span></div>`:'';
+
+  return `
+    <div class="recipes-head">
+      <div>
+        <div class="eyebrow">Baza</div>
+        <h1>Przepisy</h1>
+        ${ingPill}
+      </div>
+      <div class="recipes-filter">
+        <input type="search" id="rcp-search" placeholder="Szukaj po nazwie..." style="width:190px" value="${escapeHTML(state.recipeFilter.search)}">
+        <input type="search" id="rcp-ing" placeholder="🥚 Filtruj po składniku..." style="width:200px" value="${escapeHTML(state.recipeFilter.ingredient)}">
+        <select id="rcp-cat" style="width:160px">
+          <option value="wszystkie">Wszystkie kategorie</option>
+          ${SLOTS.map(s=>`<option value="${s.id}" ${s.id===cat?'selected':''}>${s.icon} ${s.label}</option>`).join('')}
+        </select>
+        <button class="btn btn-ghost btn-sm" id="btn-import">📝 Wklej tekst</button>
+        <button class="btn ai-btn btn-sm" id="btn-search-online">🔍 Szukaj online</button>
+        <button class="btn ai-btn btn-sm" id="btn-month-plan">📅 Miesiąc AI</button>
+        <button class="btn btn-primary" id="btn-add-recipe">+ Nowy</button>
+      </div>
+    </div>
+    <div class="recipe-grid">${cards}</div>
+  `;
+}
+
+function afterRecipes(){
+  $('#rcp-search').oninput = e=>{ state.recipeFilter.search = e.target.value; render(); $('#rcp-search').focus(); };
+  $('#rcp-ing').oninput = e=>{ state.recipeFilter.ingredient = e.target.value; render(); $('#rcp-ing').focus(); };
+  $('#rcp-cat').onchange = e=>{ state.recipeFilter.category = e.target.value; render(); };
+  $('#btn-clear-ing')?.addEventListener('click', ()=>{ state.recipeFilter.ingredient=''; render(); });
+  $('#btn-add-recipe').onclick = ()=>openRecipeEditor();
+  $('#btn-import').onclick = openAIRecipeImport;
+  $('#btn-search-online').onclick = openOnlineRecipeSearch;
+  $('#btn-month-plan').onclick = openMonthPlanAI;
+  $$('[data-recipe]').forEach(c=>c.onclick = ()=>openRecipeDetail(c.dataset.recipe));
+}
+
+/* ===========================================================
+   RECIPE DETAIL + SCALING
+   =========================================================== */
+function openRecipeDetail(id){
+  const r = state.recipes.find(x=>x.id===id);
+  if (!r) return;
+  let currentServ = r.servings;
+  const slot = SLOTS.find(s=>s.id===r.category);
+
+  function renderBody(){
+    const factor = currentServ / r.servings;
+    const kcal = Math.round(r.calories * factor);
+    const ingredients = r.ingredients.map((ing,idx)=>{
+      const amt = +(ing.amount * factor).toFixed(2);
+      return `<li>
+        <span class="ing-name">${escapeHTML(ing.name)}</span>
+        <span style="display:flex;align-items:center;gap:6px">
+          <span class="ing-amount">${amt} ${escapeHTML(ing.unit||'')}</span>
+          <button class="ing-sub-btn" data-sub-ing="${idx}" title="Zaproponuj zamienniki AI">💡</button>
+        </span>
+      </li>`;
+    }).join('');
+    const steps = r.steps.map((s,i)=>`<li>${formatStepWithTimer(s)}</li>`).join('');
+
+    return `
+      <div class="recipe-detail">
+        <div class="eyebrow">${slot?.icon||''} ${slot?.label||r.category}</div>
+        <h2>${escapeHTML(r.name)}</h2>
+        <div class="recipe-sub">
+          <span>⏱ ${r.time} min</span>
+          <span>🔥 ${kcal} kcal</span>
+          ${(r.tags||[]).map(t=>`<span class="chip olive">${escapeHTML(t)}</span>`).join('')}
+        </div>
+
+        <div style="display:flex;align-items:center;gap:14px;margin:14px 0 18px">
+          <span class="eyebrow" style="margin:0">Porcje</span>
+          <div class="servings-control">
+            <button id="serv-minus">−</button>
+            <input type="number" id="serv-input" min="1" max="20" value="${currentServ}">
+            <button id="serv-plus">+</button>
+          </div>
+          <span class="muted">bazowo ${r.servings}</span>
+        </div>
+
+        <h3 style="margin:18px 0 8px;font-family:var(--display);font-style:italic;font-weight:400">Składniki</h3>
+        <ul class="ingredients-list">${ingredients}</ul>
+
+        <h3 style="margin:24px 0 8px;font-family:var(--display);font-style:italic;font-weight:400">Przygotowanie</h3>
+        <ol class="steps-list">${steps}</ol>
+      </div>
+    `;
+  }
+
+  showModal({
+    title:'',
+    body: renderBody(),
+    foot: `
+      <button class="btn btn-ghost" id="btn-recipe-edit">✎ Edytuj</button>
+      <button class="btn btn-danger" id="btn-recipe-delete">🗑 Usuń</button>
+      <button class="btn btn-olive" id="btn-recipe-cook">▶ Tryb gotowania</button>
+      <button class="btn btn-ghost" data-close>Zamknij</button>
+    `,
+    onMount: bind
+  });
+
+  function bind(){
+    const updateBody = ()=>{ $('.modal-body').innerHTML = renderBody(); bindServ(); bindTimers(); bindSubBtns(); };
+    function bindServ(){
+      $('#serv-minus').onclick = ()=>{ if (currentServ>1) { currentServ--; updateBody(); } };
+      $('#serv-plus').onclick = ()=>{ if (currentServ<20) { currentServ++; updateBody(); } };
+      $('#serv-input').onchange = e=>{ const v=+e.target.value||1; currentServ = Math.max(1,Math.min(20,v)); updateBody(); };
+    }
+    function bindTimers(){
+      $$('.timer-trigger').forEach(t=>t.onclick = ()=>startTimer(+t.dataset.sec, t.dataset.label||r.name));
+    }
+    function bindSubBtns(){
+      $$('[data-sub-ing]').forEach(btn=>{
+        btn.onclick = async (e)=>{
+          e.stopPropagation();
+          const idx = +btn.dataset.subIng;
+          const ing = r.ingredients[idx];
+          if (!ing) return;
+          openSubstituteModal(ing.name, r.name);
+        };
+      });
+    }
+    bindServ(); bindTimers(); bindSubBtns();
+    $('#btn-recipe-cook').onclick = ()=>{ closeModal(); openCookMode(id); };
+    $('#btn-recipe-edit').onclick = ()=>{ closeModal(); openRecipeEditor(r); };
+    $('#btn-recipe-delete').onclick = async ()=>{
+      if (!confirm(`Usunąć przepis „${r.name}"?`)) return;
+      state.recipes = state.recipes.filter(x=>x.id!==id);
+      await DB.delete('recipes', id);
+      const remPlans = state.mealPlans.filter(p=>p.recipeId===id);
+      for (const p of remPlans) await DB.delete('mealPlans', p.id);
+      state.mealPlans = state.mealPlans.filter(p=>p.recipeId!==id);
+      closeModal();
+      toast('Usunięto przepis','olive');
+      render();
+    };
+  }
+}
+
+function formatStepWithTimer(text){
+  // szuka wzorców typu "5 minut", "15 min", "30 sekund"
+  return escapeHTML(text).replace(/(\d+)\s*(minut[^\s]*|min\.?|sekund[^\s]*|sek\.?)/gi, (m,num,unit)=>{
+    const n = +num;
+    const isMin = /min/i.test(unit);
+    const sec = isMin ? n*60 : n;
+    return `<span class="timer-trigger" data-sec="${sec}" data-label="${escapeHTML(unit)}">⏱ ${m}</span>`;
+  });
+}
+
+/* ===========================================================
+   RECIPE EDITOR
+   =========================================================== */
+function openRecipeEditor(existing){
+  const r = existing || { id:uid(), name:'', category:'obiad', servings:2, calories:400, time:30, tags:[], ingredients:[], steps:[] };
+  const isNew = !existing;
+  let edited = JSON.parse(JSON.stringify(r));
+  if (edited.ingredients.length===0) edited.ingredients = [{name:'',amount:0,unit:'g',aisle:'inne'}];
+  if (edited.steps.length===0) edited.steps = [''];
+
+  function renderEditorBody(){
+    return `
+      <div class="settings-grid">
+        <label class="field"><span>Nazwa przepisu</span>
+          <input type="text" id="ed-name" value="${escapeHTML(edited.name)}">
+        </label>
+        <label class="field"><span>Kategoria</span>
+          <select id="ed-cat">${SLOTS.map(s=>`<option value="${s.id}" ${s.id===edited.category?'selected':''}>${s.label}</option>`).join('')}</select>
+        </label>
+        <label class="field"><span>Porcje (bazowo)</span>
+          <input type="number" id="ed-serv" value="${edited.servings}" min="1" max="20">
+        </label>
+        <label class="field"><span>Kalorie (suma dla bazowych porcji)</span>
+          <input type="number" id="ed-kcal" value="${edited.calories}" min="0">
+        </label>
+        <label class="field"><span>Czas (minuty)</span>
+          <input type="number" id="ed-time" value="${edited.time}" min="0">
+        </label>
+        <label class="field"><span>Tagi (oddzielone przecinkiem)</span>
+          <input type="text" id="ed-tags" value="${escapeHTML((edited.tags||[]).join(', '))}" placeholder="np. wegetariańskie, niskokaloryczne">
+        </label>
+      </div>
+      <h3 style="margin:18px 0 8px">Składniki</h3>
+      <div id="ed-ings"></div>
+      <button class="btn btn-sm btn-ghost" id="ed-add-ing">+ Dodaj składnik</button>
+      <h3 style="margin:18px 0 8px">Kroki przygotowania</h3>
+      <div id="ed-steps"></div>
+      <button class="btn btn-sm btn-ghost" id="ed-add-step">+ Dodaj krok</button>
+    `;
+  }
+
+  function renderIngs(){
+    $('#ed-ings').innerHTML = edited.ingredients.map((ing,i)=>`
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr auto;gap:6px;margin-bottom:6px">
+        <input type="text" placeholder="Nazwa" data-i="${i}" data-f="name" value="${escapeHTML(ing.name)}">
+        <input type="number" step="0.01" placeholder="Ilość" data-i="${i}" data-f="amount" value="${ing.amount}">
+        <input type="text" placeholder="Jedn." data-i="${i}" data-f="unit" value="${escapeHTML(ing.unit||'')}">
+        <select data-i="${i}" data-f="aisle">${AISLES.map(a=>`<option value="${a.id}" ${ing.aisle===a.id?'selected':''}>${a.name}</option>`).join('')}</select>
+        <button class="btn btn-icon btn-ghost" data-rm-ing="${i}">×</button>
+      </div>
+    `).join('');
+    $$('#ed-ings input, #ed-ings select').forEach(el=>{
+      el.oninput = ()=>{ const i=+el.dataset.i,f=el.dataset.f; edited.ingredients[i][f] = (f==='amount')? (+el.value||0) : el.value; };
+    });
+    $$('[data-rm-ing]').forEach(b=>b.onclick = ()=>{ edited.ingredients.splice(+b.dataset.rmIng,1); renderIngs(); });
+  }
+  function renderSteps(){
+    $('#ed-steps').innerHTML = edited.steps.map((s,i)=>`
+      <div style="display:grid;grid-template-columns:auto 1fr auto;gap:6px;margin-bottom:6px;align-items:flex-start">
+        <span style="padding:10px 8px 0;color:var(--ink-3);font-family:var(--display);font-weight:600">${i+1}.</span>
+        <textarea data-i="${i}" rows="2" placeholder="Opis kroku">${escapeHTML(s)}</textarea>
+        <button class="btn btn-icon btn-ghost" data-rm-step="${i}">×</button>
+      </div>
+    `).join('');
+    $$('#ed-steps textarea').forEach(el=>el.oninput = ()=>{ edited.steps[+el.dataset.i] = el.value; });
+    $$('[data-rm-step]').forEach(b=>b.onclick = ()=>{ edited.steps.splice(+b.dataset.rmStep,1); renderSteps(); });
+  }
+
+  showModal({
+    title: isNew ? '➕ Nowy przepis' : '✎ Edycja: '+r.name,
+    body: renderEditorBody(),
+    foot: `<button class="btn btn-ghost" data-close>Anuluj</button><button class="btn btn-primary" id="ed-save">💾 Zapisz</button>`,
+    onMount(){
+      renderIngs(); renderSteps();
+      $('#ed-name').oninput = e=>{ edited.name = e.target.value; };
+      $('#ed-cat').onchange = e=>{ edited.category = e.target.value; };
+      $('#ed-serv').oninput = e=>{ edited.servings = +e.target.value||1; };
+      $('#ed-kcal').oninput = e=>{ edited.calories = +e.target.value||0; };
+      $('#ed-time').oninput = e=>{ edited.time = +e.target.value||0; };
+      $('#ed-tags').oninput = e=>{ edited.tags = e.target.value.split(',').map(t=>t.trim()).filter(Boolean); };
+      $('#ed-add-ing').onclick = ()=>{ edited.ingredients.push({name:'',amount:0,unit:'g',aisle:'inne'}); renderIngs(); };
+      $('#ed-add-step').onclick = ()=>{ edited.steps.push(''); renderSteps(); };
+      $('#ed-save').onclick = async ()=>{
+        if (!edited.name.trim()) { toast('Podaj nazwę przepisu','danger'); return; }
+        edited.ingredients = edited.ingredients.filter(i=>i.name.trim());
+        edited.steps = edited.steps.filter(s=>s.trim());
+        await DB.put('recipes', edited);
+        const idx = state.recipes.findIndex(x=>x.id===edited.id);
+        if (idx>=0) state.recipes[idx] = edited; else state.recipes.push(edited);
+        closeModal();
+        toast(isNew?'Dodano przepis':'Zapisano zmiany','olive');
+        render();
+      };
+    }
+  });
+}
+
+/* ===========================================================
+   AI: ZAMIENNIKI SKŁADNIKA
+   =========================================================== */
+function openSubstituteModal(ingName, recipeName){
+  showModal({
+    title:`💡 Zamienniki: ${ingName}`,
+    body:`<div class="ai-loading-box"><div class="ai-spin dark"></div><p style="margin-top:10px">Analizuję zamienniki…</p></div>`,
+    foot:`<button class="btn btn-ghost" data-close>Zamknij</button>`,
+    onMount: async ()=>{
+      try {
+        const subs = await AI.suggestSubstitutes(ingName, recipeName);
+        if (!subs.length){ $('.modal-body').innerHTML='<p class="muted">Brak sugestii dla tego składnika.</p>'; return; }
+        $('.modal-body').innerHTML = `
+          <p class="muted" style="font-size:.84rem;margin-bottom:14px">
+            Zdrowsze i bardziej sycące alternatywy dla <strong>${escapeHTML(ingName)}</strong> zachowujące smak ${escapeHTML(recipeName||'potrawy')}:
+          </p>
+          ${subs.map(s=>`
+            <div class="sub-card">
+              <div class="sub-name">✦ ${escapeHTML(s.name)}</div>
+              <div class="sub-reason">💚 ${escapeHTML(s.reason)}</div>
+              <div class="sub-ratio">⚖ Proporcja: ${escapeHTML(s.ratio||'1:1')}</div>
+              ${s.note ? `<div class="sub-note">💬 ${escapeHTML(s.note)}</div>` : ''}
+            </div>
+          `).join('')}
+        `;
+      } catch(e){
+        $('.modal-body').innerHTML = `<p class="muted" style="color:var(--danger)">Błąd AI: ${escapeHTML(e.message)}</p><p class="muted" style="font-size:.8rem;margin-top:8px">Sprawdź klucz API w Ustawienia → Integracja AI.</p>`;
+      }
+    }
+  });
+}
+
+/* ===========================================================
+   AI: IMPORT PRZEPISU Z TEKSTU
+   =========================================================== */
+function openAIRecipeImport(){
+  showModal({
+    title:'📝 Wklej przepis z internetu lub książki',
+    body:`
+      <p class="muted" style="font-size:.86rem;margin-bottom:12px">
+        Skopiuj przepis z dowolnej strony kulinarnej, bloga, książki lub aplikacji i wklej tutaj — AI automatycznie przekonwertuje go do formatu KuchniaPro.
+      </p>
+      <textarea id="paste-text" rows="12" placeholder="Wklej tekst przepisu tutaj...&#10;&#10;Przykład:&#10;Spaghetti Carbonara&#10;Składniki: 200g spaghetti, 150g boczku, 3 jajka...&#10;Przygotowanie: Ugotuj makaron al dente..." style="font-size:.88rem;line-height:1.6"></textarea>
+      <p class="muted" style="font-size:.76rem;margin-top:8px">💡 Działa z każdym językiem i formatem. AI dobierze kategorię, wyliczy kalorie i podzieli na alejki zakupowe.</p>
+      <div id="ai-parse-result" style="margin-top:14px"></div>
+    `,
+    foot:`<button class="btn btn-ghost" data-close>Anuluj</button><button class="btn ai-btn" id="btn-ai-parse">🤖 Przetwórz AI</button>`,
+    onMount(){
+      let parsedRecipe = null;
+      $('#btn-ai-parse').onclick = async ()=>{
+        const text = $('#paste-text').value.trim();
+        if (!text) return toast('Wklej tekst przepisu','danger');
+        const btn = $('#btn-ai-parse');
+        btn.innerHTML = `<span class="ai-spin"></span> Analizuję…`;
+        btn.disabled = true;
+        $('#ai-parse-result').innerHTML = '';
+        try {
+          parsedRecipe = await AI.parseRecipeText(text);
+          const slot = SLOTS.find(s=>s.id===parsedRecipe.category);
+          $('#ai-parse-result').innerHTML = `
+            <div style="background:var(--olive-soft);border:1px solid var(--olive);border-radius:var(--r-md);padding:16px">
+              <div class="eyebrow" style="color:var(--olive);margin-bottom:6px">✓ AI rozpoznał przepis</div>
+              <div style="font-family:var(--display);font-size:1.2rem;font-weight:600;margin-bottom:8px">${escapeHTML(parsedRecipe.name)}</div>
+              <div style="display:flex;gap:12px;font-size:.82rem;color:var(--ink-2);flex-wrap:wrap">
+                <span>${slot?.icon||'🍴'} ${slot?.label||parsedRecipe.category}</span>
+                <span>🔥 ${parsedRecipe.calories} kcal</span>
+                <span>⏱ ${parsedRecipe.time} min</span>
+                <span>👥 ${parsedRecipe.servings} porcji</span>
+                <span>🛒 ${parsedRecipe.ingredients?.length||0} składników</span>
+                <span>📋 ${parsedRecipe.steps?.length||0} kroków</span>
+                ${parsedRecipe.source ? `<span class="source-tag">📚 ${escapeHTML(parsedRecipe.source)}</span>`:''}
+              </div>
+              <button class="btn btn-olive btn-sm" id="btn-ai-save" style="margin-top:12px">💾 Dodaj do bazy przepisów</button>
+              <button class="btn btn-ghost btn-sm" id="btn-ai-edit" style="margin-top:12px;margin-left:8px">✎ Edytuj przed zapisem</button>
+            </div>
+          `;
+          $('#btn-ai-save').onclick = async ()=>{
+            const obj = { id:uid(), createdAt:Date.now(), ...parsedRecipe };
+            await DB.put('recipes', obj);
+            state.recipes.push(obj);
+            closeModal();
+            toast(`Dodano: ${obj.name}`,'olive');
+            render();
+          };
+          $('#btn-ai-edit').onclick = ()=>{ closeModal(); openRecipeEditor({id:uid(),createdAt:Date.now(),...parsedRecipe}); };
+        } catch(e){
+          $('#ai-parse-result').innerHTML = `<div style="background:var(--danger-soft);border:1px solid var(--danger);border-radius:var(--r-md);padding:14px;color:var(--danger)">Błąd: ${escapeHTML(e.message)}<br><small style="color:var(--ink-3)">Sprawdź klucz API w Ustawienia → Integracja AI.</small></div>`;
+        } finally {
+          btn.innerHTML = '🤖 Przetwórz AI';
+          btn.disabled = false;
+        }
+      };
+    }
+  });
+}
+
+/* ===========================================================
+   AI: WYSZUKIWANIE PRZEPISÓW ONLINE
+   =========================================================== */
+function openOnlineRecipeSearch(){
+  showModal({
+    title:'🔍 Szukaj przepisów — AI',
+    body:`
+      <p class="muted" style="font-size:.86rem;margin-bottom:12px">
+        Opisz czego szukasz. AI przeszuka swoją bazę wiedzy kulinarnej i zaproponuje dopasowane przepisy.
+      </p>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <input type="text" id="online-query" placeholder="np. 'kurczak po azjatycku', 'risotto z grzybami', 'przepisy z jajkami keto'" style="flex:1">
+        <button class="btn ai-btn" id="btn-do-search">🔍 Szukaj</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">
+        ${['niskokaloryczny obiad na 2 osoby','kolacja do 400 kcal','śniadanie białkowe','przepisy keto z łososiem','wegetariańskie dania z jajkami','szybki obiad do 30 minut'].map(q=>
+          `<button class="chip" data-quick="${escapeHTML(q)}" style="cursor:pointer">${q}</button>`).join('')}
+      </div>
+      <div id="search-results" style="max-height:55vh;overflow-y:auto"></div>
+    `,
+    foot:`<button class="btn btn-ghost" data-close>Zamknij</button>`,
+    onMount(){
+      const doSearch = async ()=>{
+        const q = $('#online-query').value.trim();
+        if (!q) return;
+        const res = $('#search-results');
+        res.innerHTML = `<div class="ai-loading-box"><div class="ai-spin dark"></div><p>Przeszukuję bazę wiedzy kulinarnej…</p></div>`;
+        try {
+          const recipes = await AI.searchRecipes(q);
+          if (!recipes.length){ res.innerHTML='<p class="muted">Brak wyników dla tego zapytania.</p>'; return; }
+          let added = 0;
+          res.innerHTML = `<p class="muted" style="font-size:.82rem;margin-bottom:10px">Znaleziono ${recipes.length} przepisów. Kliknij, aby dodać do bazy:</p>` +
+            recipes.map((r,i)=>{
+              const slot = SLOTS.find(s=>s.id===r.category);
+              return `<div class="online-recipe-card" data-oidx="${i}">
+                <div class="orc-name">${escapeHTML(r.name)}</div>
+                <div class="orc-meta">
+                  <span>${slot?.icon||'🍴'} ${slot?.label||r.category}</span>
+                  <span>🔥 ${r.calories} kcal</span>
+                  <span>⏱ ${r.time} min</span>
+                  ${r.source ? `<span class="source-tag">📚 ${escapeHTML(r.source)}</span>`:''}
+                </div>
+              </div>`;
+            }).join('');
+          $$('[data-oidx]', res).forEach(card=>{
+            card.onclick = async ()=>{
+              const r = recipes[+card.dataset.oidx];
+              const obj = {id:uid(), createdAt:Date.now(), ...r};
+              await DB.put('recipes', obj);
+              state.recipes.push(obj);
+              card.style.background='var(--olive-soft)';
+              card.innerHTML = `<div class="orc-name">✓ Dodano: ${escapeHTML(r.name)}</div>`;
+              added++;
+              if (added===recipes.length) toast('Wszystkie przepisy dodane!','olive');
+            };
+          });
+        } catch(e){
+          res.innerHTML = `<p style="color:var(--danger)">Błąd: ${escapeHTML(e.message)}</p><p class="muted" style="font-size:.78rem">Sprawdź klucz API w Ustawienia → Integracja AI.</p>`;
+        }
+      };
+      $('#btn-do-search').onclick = doSearch;
+      $('#online-query').onkeydown = e=>{ if(e.key==='Enter') doSearch(); };
+      $$('[data-quick]').forEach(b=>b.onclick = ()=>{ $('#online-query').value=b.dataset.quick; doSearch(); });
+    }
+  });
+}
+
+/* ===========================================================
+   AI: PLAN MIESIĘCZNY
+   =========================================================== */
+function openMonthPlanAI(){
+  showModal({
+    title:'📅 Generuj plan na miesiąc — AI',
+    body:`
+      <p class="muted" style="font-size:.86rem;margin-bottom:14px">AI wygeneruje 28 różnorodnych przepisów (śniadania, obiady, kolacje, przekąski) tworząc zbilansowany miesięczny plan posiłków.</p>
+      <label class="field"><span>Preferencje i wykluczenia</span>
+        <textarea id="month-prefs" rows="4" placeholder="np. Brak glutenu, preferujemy kuchnię śródziemnomorską i azjatycką, kolacje do 400 kcal, unikamy nabiału, dużo białka..."></textarea>
+      </label>
+      <div id="month-progress" style="margin-top:10px"></div>
+    `,
+    foot:`<button class="btn btn-ghost" data-close>Anuluj</button><button class="btn ai-btn" id="btn-gen-month">🤖 Generuj 28 przepisów</button>`,
+    onMount(){
+      $('#btn-gen-month').onclick = async ()=>{
+        const prefs = $('#month-prefs').value.trim() || 'zbilansowane posiłki, różnorodna kuchnia, limity kcal: kolacja 400, obiad 500';
+        const btn = $('#btn-gen-month');
+        btn.innerHTML = `<span class="ai-spin"></span> Generuję…`;
+        btn.disabled = true;
+        $('#month-progress').innerHTML = `<div class="ai-loading-box"><div class="ai-spin dark"></div><p>Tworzę 28 przepisów… to może zająć 30–60 sekund.</p></div>`;
+        try {
+          const recipes = await AI.generateMonthPlan(prefs);
+          let added = 0;
+          for (const r of recipes){
+            if (!r.name) continue;
+            const obj={id:uid(),createdAt:Date.now(),...r};
+            await DB.put('recipes',obj);
+            state.recipes.push(obj);
+            added++;
+          }
+          closeModal();
+          toast(`Dodano ${added} przepisów na cały miesiąc!`,'olive');
+          render();
+        } catch(e){
+          $('#month-progress').innerHTML = `<p style="color:var(--danger)">Błąd: ${escapeHTML(e.message)}</p><p class="muted" style="font-size:.78rem">Sprawdź klucz API w Ustawienia → Integracja AI.</p>`;
+          btn.innerHTML='🤖 Generuj 28 przepisów';
+          btn.disabled=false;
+        }
+      };
+    }
+  });
+}
+
+/* ===========================================================
+   AI: FOTO → SPIŻARNIA
+   =========================================================== */
+function openPhotoPantry(){
+  let detectedProducts = [];
+  showModal({
+    title:'📸 Dodaj do spiżarni ze zdjęcia',
+    body:`
+      <p class="muted" style="font-size:.86rem;margin-bottom:12px">Zrób zdjęcie zakupów, lodówki lub spiżarni. AI rozpozna produkty i automatycznie je doda.</p>
+      <div class="photo-drop" id="photo-drop">
+        <input type="file" id="photo-input" accept="image/*" capture="environment">
+        <span class="pd-icon">📷</span>
+        <div class="pd-text">Zrób zdjęcie lub wybierz plik</div>
+        <div class="pd-hint">JPG, PNG, WEBP · maks. 10 MB</div>
+      </div>
+      <img id="photo-preview" class="photo-preview hidden">
+      <div id="photo-result" style="margin-top:14px"></div>
+    `,
+    foot:`<button class="btn btn-ghost" data-close>Anuluj</button><button class="btn ai-btn hidden" id="btn-photo-scan">🤖 Rozpoznaj produkty</button>`,
+    onMount(){
+      let b64=null, mime=null;
+      const inp = $('#photo-input');
+      const preview = $('#photo-preview');
+      const scanBtn = $('#btn-photo-scan');
+
+      const handleFile = file=>{
+        if (!file) return;
+        mime = file.type || 'image/jpeg';
+        const reader = new FileReader();
+        reader.onload = e=>{
+          const dataUrl = e.target.result;
+          b64 = dataUrl.split(',')[1];
+          preview.src = dataUrl;
+          preview.classList.remove('hidden');
+          scanBtn.classList.remove('hidden');
+          $('#photo-result').innerHTML='';
+        };
+        reader.readAsDataURL(file);
+      };
+
+      inp.onchange = ()=>handleFile(inp.files[0]);
+
+      // drag & drop
+      const drop = $('#photo-drop');
+      drop.ondragover = e=>{ e.preventDefault(); drop.classList.add('drag-over'); };
+      drop.ondragleave = ()=>drop.classList.remove('drag-over');
+      drop.ondrop = e=>{ e.preventDefault(); drop.classList.remove('drag-over'); handleFile(e.dataTransfer.files[0]); };
+
+      scanBtn.onclick = async ()=>{
+        if (!b64) return;
+        scanBtn.innerHTML = `<span class="ai-spin"></span> Analizuję…`;
+        scanBtn.disabled = true;
+        $('#photo-result').innerHTML = `<div class="ai-loading-box"><div class="ai-spin dark"></div><p>AI rozpoznaje produkty…</p></div>`;
+        try {
+          detectedProducts = await AI.scanPhoto(b64, mime);
+          if (!detectedProducts.length){ $('#photo-result').innerHTML='<p class="muted">Nie rozpoznano żadnych produktów. Spróbuj lepsze zdjęcie.</p>'; return; }
+          $('#photo-result').innerHTML = `
+            <div class="eyebrow" style="margin-bottom:8px">✓ Rozpoznano ${detectedProducts.length} produktów — odznacz czego nie chcesz dodawać:</div>
+            <ul class="detected-list">
+              ${detectedProducts.map((p,i)=>`
+                <li>
+                  <input type="checkbox" data-pidx="${i}" checked>
+                  <span class="dl-name">${escapeHTML(p.name)}</span>
+                  <span class="dl-amount">${p.quantity} ${escapeHTML(p.unit||'szt')}</span>
+                  <span class="chip" style="font-size:.7rem">${AISLES.find(a=>a.id===p.aisle)?.name||'Inne'}</span>
+                </li>
+              `).join('')}
+            </ul>
+            <button class="btn btn-olive btn-sm" id="btn-add-detected" style="margin-top:12px">✓ Dodaj zaznaczone do spiżarni</button>
+          `;
+          $('#btn-add-detected').onclick = async ()=>{
+            const selected = $$('[data-pidx]:checked').map(cb=>detectedProducts[+cb.dataset.pidx]);
+            let added=0;
+            for (const p of selected){
+              const obj={id:uid(), name:p.name, quantity:p.quantity||1, unit:p.unit||'szt', aisle:p.aisle||'inne', expiry:''};
+              await DB.put('pantry', obj);
+              state.pantry.push(obj);
+              added++;
+            }
+            closeModal();
+            toast(`Dodano ${added} produktów do spiżarni`,'olive');
+            render();
+          };
+        } catch(e){
+          $('#photo-result').innerHTML = `<p style="color:var(--danger)">Błąd: ${escapeHTML(e.message)}</p><p class="muted" style="font-size:.78rem">Sprawdź klucz API w Ustawienia → Integracja AI.</p>`;
+        } finally {
+          scanBtn.innerHTML='🤖 Rozpoznaj produkty';
+          scanBtn.disabled=false;
+        }
+      };
+    }
+  });
+}
+
+
+
+let wakeLock = null;
+async function openCookMode(recipeId, servingsOverride){
+  const r = state.recipes.find(x=>x.id===recipeId);
+  if (!r) return;
+  let stepIdx = 0;
+  let ingsVisible = false;
+  // skalowanie porcji (bierze override z planera jeśli dostępny)
+  const factor = servingsOverride ? (servingsOverride / r.servings) : 1;
+
+  try { wakeLock = await navigator.wakeLock?.request('screen'); } catch(e){}
+
+  const root = document.createElement('div');
+  root.className = 'cook-mode';
+  document.body.appendChild(root);
+  document.body.style.overflow = 'hidden';
+
+  // buduje chipsety składników ze skalowanymi ilościami
+  const ingsChips = r.ingredients.map(ing=>{
+    const amt = +(ing.amount * factor).toFixed(2);
+    return `<div class="cook-ing-chip"><span class="ci-name">${escapeHTML(ing.name)}</span><span class="ci-amt">${amt} ${escapeHTML(ing.unit||'')}</span></div>`;
+  }).join('');
+
+  function renderCook(){
+    const total = r.steps.length;
+    const step = r.steps[stepIdx];
+    root.innerHTML = `
+      <div class="cook-head">
+        <div>
+          <div class="eyebrow" style="color:var(--gold)">Tryb gotowania</div>
+          <h2>${escapeHTML(r.name)}</h2>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost" id="cook-ings-toggle" title="Pokaż składniki">📋 Składniki</button>
+          <button class="btn btn-ghost" id="cook-close">✕ Zakończ</button>
+        </div>
+      </div>
+      <div class="cook-ings-panel ${ingsVisible?'visible':''}" id="cook-ings-panel">
+        ${ingsChips}
+      </div>
+      <div class="cook-body">
+        <div class="cook-step-num">Krok ${stepIdx+1} z ${total}</div>
+        <div class="cook-step-text">${formatStepWithTimer(step)}</div>
+        ${buildStepIngredients(step, r.ingredients, factor)}
+      </div>
+      <div class="cook-progress">
+        ${r.steps.map((_,i)=>`<span class="${i<stepIdx?'done':(i===stepIdx?'current':'')}"></span>`).join('')}
+      </div>
+      <div class="cook-nav">
+        <button class="btn" id="cook-prev" ${stepIdx===0?'disabled style="opacity:.4"':''}>← Poprzedni</button>
+        <button class="btn" id="cook-next">${stepIdx===total-1?'✓ Zakończ':'Następny →'}</button>
+      </div>
+    `;
+    $('#cook-close', root).onclick = closeCook;
+    $('#cook-ings-toggle', root).onclick = ()=>{ ingsVisible=!ingsVisible; renderCook(); };
+    $('#cook-prev', root).onclick = ()=>{ if(stepIdx>0){ stepIdx--; renderCook(); } };
+    $('#cook-next', root).onclick = ()=>{
+      if(stepIdx===total-1){ closeCook(); toast(`Smacznego! 🍽 ${r.name}`,'olive'); }
+      else { stepIdx++; renderCook(); }
+    };
+    $$('.timer-trigger', root).forEach(t=>t.onclick=()=>startTimer(+t.dataset.sec, t.dataset.label||r.name));
+  }
+
+  // wykrywa składniki wymienione w kroku i wyświetla ich ilości
+  function buildStepIngredients(stepText, ingredients, factor){
+    const stepLow = stepText.toLowerCase();
+    const mentioned = ingredients.filter(ing=>stepLow.includes(ing.name.toLowerCase().split(' ')[0]));
+    if (!mentioned.length) return '';
+    const chips = mentioned.map(ing=>{
+      const amt = +(ing.amount * factor).toFixed(2);
+      return `<div class="cook-ing-chip"><span class="ci-name">${escapeHTML(ing.name)}</span><span class="ci-amt">${amt} ${escapeHTML(ing.unit||'')}</span></div>`;
+    }).join('');
+    return `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;padding-top:16px;border-top:1px solid #2a241e">
+      <span style="font-size:.7rem;color:var(--gold);text-transform:uppercase;letter-spacing:.15em;width:100%;margin-bottom:2px">W tym kroku użyj:</span>
+      ${chips}
+    </div>`;
+  }
+
+  function closeCook(){
+    root.style.animation='fadeIn .25s reverse';
+    setTimeout(()=>root.remove(), 200);
+    document.body.style.overflow='';
+    if(wakeLock){ wakeLock.release(); wakeLock=null; }
+  }
+
+  renderCook();
+}
+
+/* ===========================================================
+   TIMERS
+   =========================================================== */
+const timers = new Map();
+function startTimer(seconds, label){
+  if (seconds<=0) return;
+  const id = uid();
+  const card = document.createElement('div');
+  card.className = 'timer-card';
+  card.innerHTML = `<div><div class="t-time">00:00</div><div class="t-label">${escapeHTML(label||'')}</div></div><span class="t-x">×</span>`;
+  $('#timers-panel').appendChild(card);
+  card.querySelector('.t-x').onclick = ()=>{ clearInterval(timers.get(id)); timers.delete(id); card.remove(); };
+
+  let remain = seconds;
+  function update(){
+    const m = Math.floor(remain/60).toString().padStart(2,'0');
+    const s = (remain%60).toString().padStart(2,'0');
+    card.querySelector('.t-time').textContent = `${m}:${s}`;
+  }
+  update();
+  const iv = setInterval(()=>{
+    remain--;
+    if (remain<=0) {
+      clearInterval(iv);
+      card.classList.add('ringing');
+      card.querySelector('.t-time').textContent = 'KONIEC';
+      try { new Audio('data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQ==').play(); } catch(e){}
+      // beep w pętli przez 8s
+      const beep = setInterval(()=>{
+        // wyzwalamy mały dźwięk przez Web Audio API
+        try {
+          const ctx = new (window.AudioContext||window.webkitAudioContext)();
+          const osc = ctx.createOscillator(); const gain = ctx.createGain();
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.frequency.value = 880; gain.gain.value = 0.15;
+          osc.start(); osc.stop(ctx.currentTime+0.2);
+        } catch(e){}
+      }, 1000);
+      setTimeout(()=>{ clearInterval(beep); }, 8000);
+      toast(`⏰ Minutnik: ${label||'koniec'}`, 'terra');
+    } else update();
+  }, 1000);
+  timers.set(id, iv);
+}
+
+/* ===========================================================
+   VIEW: ZAKUPY
+   =========================================================== */
+function viewShopping(){
+  const grouped = {};
+  AISLES.forEach(a=>grouped[a.id]=[]);
+  state.shopping.forEach(item=>{ const aisle = item.aisle||'inne'; (grouped[aisle]||grouped.inne).push(item); });
+
+  const aisles = AISLES.filter(a=>grouped[a.id].length>0).map(a=>{
+    const items = grouped[a.id];
+    const checked = items.filter(i=>i.checked).length;
+    return `
+      <div class="aisle">
+        <div class="aisle-head">
+          <span class="aisle-icon">${a.icon}</span>
+          <span class="aisle-name">${a.name}</span>
+          <span class="aisle-count">${checked}/${items.length}</span>
+        </div>
+        <ul class="shop-list">
+          ${items.map(it=>`
+            <li class="${it.checked?'checked':''}" data-shop="${it.id}">
+              <span class="checkbox ${it.checked?'checked':''}" data-toggle="${it.id}"></span>
+              <span class="item-name">${escapeHTML(it.name)}</span>
+              <span class="item-amount">${it.amount} ${escapeHTML(it.unit||'')}</span>
+              <span class="item-x" data-rm-shop="${it.id}">×</span>
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+    `;
+  }).join('');
+
+  const total = state.shopping.length;
+  const checked = state.shopping.filter(i=>i.checked).length;
+  const exportText = state.shopping
+    .filter(i=>!i.checked)
+    .reduce((acc,it)=>{
+      const a = AISLES.find(x=>x.id===it.aisle)?.name || 'Inne';
+      acc[a] = acc[a]||[];
+      acc[a].push(`• ${it.name} — ${it.amount} ${it.unit||''}`);
+      return acc;
+    }, {});
+  const exportStr = Object.entries(exportText).map(([k,v])=>`▼ ${k}\n${v.join('\n')}`).join('\n\n');
+
+  return `
+    <div class="shop-head">
+      <div>
+        <div class="eyebrow">Tydzień</div>
+        <h1>Lista zakupów</h1>
+        <p class="muted" style="margin:4px 0 0;font-size:.88rem">${checked} z ${total} odhaczonych</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-sm" id="btn-add-item">+ Dodaj produkt</button>
+        <button class="btn btn-sm" id="btn-export-shop" ${total===0?'disabled':''}>📤 Udostępnij</button>
+        <button class="btn btn-sm btn-danger" id="btn-clear-shop" ${checked===0?'disabled':''}>🧹 Usuń odhaczone</button>
+      </div>
+    </div>
+    ${total===0 ? `
+      <div class="empty">
+        <div class="icon">🛒</div>
+        <h3>Pusta lista</h3>
+        <p>Wygeneruj listę z planu tygodnia <em>(zakładka Planer → „Generuj listę")</em> lub dodaj produkty ręcznie.</p>
+      </div>
+    ` : `<div class="shop-aisles">${aisles}</div>`}
+    <textarea id="export-content" class="hidden">${escapeHTML(exportStr)}</textarea>
+  `;
+}
+
+function afterShopping(){
+  $('#btn-add-item').onclick = openAddShoppingItem;
+  $('#btn-export-shop')?.addEventListener('click', exportShoppingList);
+  $('#btn-clear-shop')?.addEventListener('click', async ()=>{
+    if (!confirm('Usunąć wszystkie odhaczone produkty?')) return;
+    const toRemove = state.shopping.filter(i=>i.checked);
+    for (const it of toRemove) await DB.delete('shopping', it.id);
+    state.shopping = state.shopping.filter(i=>!i.checked);
+    toast('Wyczyszczono','olive');
+    render();
+  });
+  $$('[data-toggle]').forEach(b=>b.onclick = async (e)=>{
+    e.stopPropagation();
+    const it = state.shopping.find(x=>x.id===b.dataset.toggle);
+    if (!it) return;
+    it.checked = !it.checked;
+    await DB.put('shopping', it);
+    render();
+  });
+  $$('[data-rm-shop]').forEach(b=>b.onclick = async ()=>{
+    const id = b.dataset.rmShop;
+    state.shopping = state.shopping.filter(i=>i.id!==id);
+    await DB.delete('shopping', id);
+    render();
+  });
+}
+
+function openAddShoppingItem(){
+  showModal({
+    title:'+ Dodaj produkt',
+    body:`
+      <label class="field"><span>Nazwa</span><input type="text" id="ai-name" autofocus></label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <label class="field"><span>Ilość</span><input type="number" id="ai-amount" value="1" step="0.01"></label>
+        <label class="field"><span>Jednostka</span><input type="text" id="ai-unit" value="szt"></label>
+      </div>
+      <label class="field"><span>Kategoria (alejka)</span>
+        <select id="ai-aisle">${AISLES.map(a=>`<option value="${a.id}">${a.icon} ${a.name}</option>`).join('')}</select>
+      </label>
+    `,
+    foot:`<button class="btn btn-ghost" data-close>Anuluj</button><button class="btn btn-primary" id="ai-save">Dodaj</button>`,
+    onMount(){
+      $('#ai-save').onclick = async ()=>{
+        const name = $('#ai-name').value.trim();
+        if (!name) return toast('Podaj nazwę','danger');
+        const item = {
+          id: uid(), name,
+          amount: +$('#ai-amount').value||1,
+          unit: $('#ai-unit').value.trim()||'szt',
+          aisle: $('#ai-aisle').value,
+          checked:false, addedAt: Date.now()
+        };
+        await DB.put('shopping', item);
+        state.shopping.push(item);
+        closeModal();
+        render();
+        toast('Dodano','olive');
+      };
+    }
+  });
+}
+
+async function generateShoppingFromWeek(){
+  const wkStart = state.currentWeek;
+  const dates = [];
+  for (let i=0;i<7;i++) dates.push(fmtDate(new Date(wkStart.getTime()+i*dayMs)));
+  const plansThisWeek = state.mealPlans.filter(p=>dates.includes(p.date));
+
+  if (plansThisWeek.length===0) return toast('Brak posiłków w tym tygodniu','terra');
+
+  // sumuj składniki
+  const accumulator = {};
+  for (const p of plansThisWeek) {
+    const r = state.recipes.find(x=>x.id===p.recipeId);
+    if (!r) continue;
+    const factor = (p.servings||1)/(r.servings||1);
+    for (const ing of r.ingredients) {
+      const key = `${ing.name.toLowerCase()}|${ing.unit||''}`;
+      if (!accumulator[key]) accumulator[key] = { name:ing.name, unit:ing.unit||'', aisle:ing.aisle||'inne', amount:0 };
+      accumulator[key].amount += +(ing.amount * factor);
+    }
+  }
+
+  // odejmij to, co już jest w spiżarni
+  for (const key of Object.keys(accumulator)) {
+    const acc = accumulator[key];
+    const inPantry = state.pantry.find(p=>p.name.toLowerCase()===acc.name.toLowerCase() && (p.unit||'')===acc.unit);
+    if (inPantry && inPantry.quantity>0) {
+      acc.amount = Math.max(0, acc.amount - inPantry.quantity);
+    }
+  }
+
+  // utwórz/aktualizuj
+  let added = 0;
+  for (const key of Object.keys(accumulator)) {
+    const acc = accumulator[key];
+    if (acc.amount<=0) continue;
+    // czy już jest na liście?
+    const existing = state.shopping.find(s=>s.name.toLowerCase()===acc.name.toLowerCase() && (s.unit||'')===acc.unit && !s.checked);
+    if (existing) {
+      existing.amount = +(existing.amount + acc.amount).toFixed(2);
+      await DB.put('shopping', existing);
+    } else {
+      const item = { id:uid(), name:acc.name, amount:+acc.amount.toFixed(2), unit:acc.unit, aisle:acc.aisle, checked:false, addedAt:Date.now() };
+      await DB.put('shopping', item);
+      state.shopping.push(item);
+      added++;
+    }
+  }
+  toast(`Wygenerowano listę: +${added} pozycji`, 'olive');
+  state.view = 'zakupy';
+  render();
+}
+
+function exportShoppingList(){
+  const text = $('#export-content').value;
+  if (!text) return;
+  const encoded = encodeURIComponent(text);
+  showModal({
+    title:'📤 Udostępnij listę zakupów',
+    body:`
+      <p class="muted" style="font-size:.86rem">Wybierz kanał, aby wysłać listę:</p>
+      <div style="display:flex;flex-direction:column;gap:8px;margin:14px 0">
+        <a href="https://wa.me/?text=${encoded}" target="_blank" class="btn btn-olive" style="justify-content:center">💬 WhatsApp</a>
+        <a href="sms:?body=${encoded}" class="btn" style="justify-content:center">📱 SMS</a>
+        <a href="mailto:?subject=Lista zakupów&body=${encoded}" class="btn" style="justify-content:center">✉️ E-mail</a>
+        <button class="btn btn-primary" id="btn-copy" style="justify-content:center">📋 Kopiuj do schowka</button>
+      </div>
+      <details style="margin-top:14px"><summary style="cursor:pointer;color:var(--ink-3);font-size:.85rem">Podgląd</summary>
+        <pre style="background:var(--bg-2);padding:12px;border-radius:8px;font-size:.78rem;margin-top:8px;white-space:pre-wrap;font-family:var(--body)">${escapeHTML(text)}</pre>
+      </details>
+    `,
+    foot:`<button class="btn btn-ghost" data-close>Zamknij</button>`,
+    onMount(){
+      $('#btn-copy').onclick = async ()=>{
+        try { await navigator.clipboard.writeText(text); toast('Skopiowano','olive'); } catch(e){ toast('Błąd kopiowania','danger'); }
+      };
+    }
+  });
+}
+
+/* ===========================================================
+   VIEW: SPIŻARNIA
+   =========================================================== */
+function viewPantry(){
+  const v = state.pantryView;
+  const now = Date.now();
+  const alertDays = state.settings.expiryAlert||3;
+  const filterFn = item => {
+    const exp = item.expiry ? parseDate(item.expiry).getTime() : null;
+    if (v==='konczace') return exp && exp - now < alertDays*dayMs && exp >= now;
+    if (v==='przeterminowane') return exp && exp < now;
+    return true;
+  };
+  const items = state.pantry.filter(filterFn).sort((a,b)=>{
+    if (a.expiry && b.expiry) return a.expiry.localeCompare(b.expiry);
+    if (a.expiry) return -1; if (b.expiry) return 1;
+    return a.name.localeCompare(b.name);
+  });
+
+  const cards = items.length===0 ?
+    `<div class="empty" style="grid-column:1/-1"><div class="icon">🥫</div><h3>Pusto</h3><p>Dodaj produkty, które masz w domu, aby system odejmował je od listy zakupów.</p></div>`
+    : items.map(p=>{
+      const exp = p.expiry ? parseDate(p.expiry).getTime() : null;
+      const isExpired = exp && exp < now;
+      const isExpiring = exp && !isExpired && exp - now < alertDays*dayMs;
+      const cls = isExpired?'expired':(isExpiring?'expiring':'');
+      const expText = !exp ? '' : (isExpired ? `Przeterminowane!` : (isExpiring ? `Skończy się za ${Math.ceil((exp-now)/dayMs)} dni` : `Ważne do: ${p.expiry}`));
+      const cat = AISLES.find(a=>a.id===p.aisle)?.name||'Inne';
+      return `
+        <div class="pantry-item ${cls}">
+          <div class="pi-name">${escapeHTML(p.name)}</div>
+          <div class="muted" style="font-size:.82rem">${p.quantity} ${escapeHTML(p.unit||'')}</div>
+          <div class="pi-meta">
+            <span class="pi-cat">${cat}</span>
+            <span style="color:${isExpired?'var(--danger)':(isExpiring?'var(--terra)':'var(--ink-3)')}">${expText}</span>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:10px">
+            <button class="btn btn-sm btn-ghost" data-pantry-edit="${p.id}">✎</button>
+            <button class="btn btn-sm btn-danger" data-pantry-rm="${p.id}">🗑</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+  const expiringCount = state.pantry.filter(p=>{
+    if (!p.expiry) return false;
+    const exp = parseDate(p.expiry).getTime();
+    return exp - now < alertDays*dayMs && exp >= now;
+  }).length;
+  const expiredCount = state.pantry.filter(p=>p.expiry && parseDate(p.expiry).getTime()<now).length;
+
+  return `
+    <div class="recipes-head">
+      <div>
+        <div class="eyebrow">Zero waste</div>
+        <h1>Spiżarnia</h1>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn ai-btn btn-sm" id="btn-photo-pantry">📸 Ze zdjęcia (AI)</button>
+        <button class="btn btn-sm btn-ghost" id="btn-cook-from-pantry">🍳 Ugotuj z tego co mam</button>
+        <button class="btn btn-primary" id="btn-add-pantry">+ Dodaj produkt</button>
+      </div>
+    </div>
+    <div class="pantry-tabs">
+      <button class="${v==='wszystko'?'active':''}" data-pview="wszystko">Wszystko (${state.pantry.length})</button>
+      <button class="${v==='konczace'?'active':''}" data-pview="konczace">⚠ Kończące (${expiringCount})</button>
+      <button class="${v==='przeterminowane'?'active':''}" data-pview="przeterminowane">🚫 Przeterminowane (${expiredCount})</button>
+    </div>
+    <div class="pantry-grid">${cards}</div>
+  `;
+}
+
+function afterPantry(){
+  $$('[data-pview]').forEach(b=>b.onclick = ()=>{ state.pantryView = b.dataset.pview; render(); });
+  $('#btn-add-pantry').onclick = ()=>openPantryEditor();
+  $('#btn-photo-pantry').onclick = openPhotoPantry;
+  $('#btn-cook-from-pantry').onclick = openCookFromPantry;
+  $$('[data-pantry-edit]').forEach(b=>b.onclick = ()=>{
+    const p = state.pantry.find(x=>x.id===b.dataset.pantryEdit);
+    if (p) openPantryEditor(p);
+  });
+  $$('[data-pantry-rm]').forEach(b=>b.onclick = async ()=>{
+    if (!confirm('Usunąć z spiżarni?')) return;
+    const id = b.dataset.pantryRm;
+    state.pantry = state.pantry.filter(x=>x.id!==id);
+    await DB.delete('pantry', id);
+    render();
+  });
+}
+
+function openPantryEditor(existing){
+  const p = existing || { id:uid(), name:'', quantity:1, unit:'szt', aisle:'inne', expiry:'' };
+  showModal({
+    title: existing ? 'Edycja: '+p.name : '+ Dodaj do spiżarni',
+    body:`
+      <label class="field"><span>Nazwa</span><input type="text" id="p-name" value="${escapeHTML(p.name)}" autofocus></label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <label class="field"><span>Ilość</span><input type="number" id="p-qty" value="${p.quantity}" step="0.01"></label>
+        <label class="field"><span>Jednostka</span><input type="text" id="p-unit" value="${escapeHTML(p.unit||'')}"></label>
+      </div>
+      <label class="field"><span>Kategoria</span>
+        <select id="p-aisle">${AISLES.map(a=>`<option value="${a.id}" ${a.id===p.aisle?'selected':''}>${a.icon} ${a.name}</option>`).join('')}</select>
+      </label>
+      <label class="field"><span>Termin ważności (opcjonalnie)</span><input type="date" id="p-exp" value="${p.expiry||''}"></label>
+    `,
+    foot:`<button class="btn btn-ghost" data-close>Anuluj</button><button class="btn btn-primary" id="p-save">Zapisz</button>`,
+    onMount(){
+      $('#p-save').onclick = async ()=>{
+        const name = $('#p-name').value.trim();
+        if (!name) return toast('Podaj nazwę','danger');
+        const obj = {
+          id:p.id, name,
+          quantity: +$('#p-qty').value||0,
+          unit: $('#p-unit').value.trim(),
+          aisle: $('#p-aisle').value,
+          expiry: $('#p-exp').value
+        };
+        await DB.put('pantry', obj);
+        const idx = state.pantry.findIndex(x=>x.id===obj.id);
+        if (idx>=0) state.pantry[idx]=obj; else state.pantry.push(obj);
+        closeModal();
+        render();
+        toast(existing?'Zapisano':'Dodano','olive');
+      };
+    }
+  });
+}
+
+function openCookFromPantry(){
+  const items = state.pantry.filter(p=>p.quantity>0);
+  if (items.length===0) return toast('Spiżarnia jest pusta','terra');
+  let selected = new Set();
+
+  function render(){
+    return `
+      <p class="muted" style="font-size:.86rem;margin-bottom:14px">Zaznacz składniki, które chcesz wykorzystać. Aplikacja wyszuka pasujące przepisy.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;max-height:30vh;overflow-y:auto;padding:6px;background:var(--bg-2);border-radius:8px">
+        ${items.map(it=>`
+          <label style="display:inline-flex;gap:6px;align-items:center;background:var(--paper);padding:6px 12px;border-radius:100px;cursor:pointer;border:1px solid var(--line)">
+            <input type="checkbox" data-pi="${it.name.toLowerCase()}" ${selected.has(it.name.toLowerCase())?'checked':''}>
+            ${escapeHTML(it.name)}
+          </label>
+        `).join('')}
+      </div>
+      <h3 style="margin:18px 0 8px">Pasujące przepisy</h3>
+      <div id="match-results" style="display:flex;flex-direction:column;gap:8px;max-height:35vh;overflow-y:auto"></div>
+    `;
+  }
+
+  function matchRecipes(){
+    const sel = [...selected];
+    if (sel.length===0) {
+      $('#match-results').innerHTML = `<div class="muted">Zaznacz co najmniej 1 składnik</div>`;
+      return;
+    }
+    // scoring: ile składników z przepisu jest w zaznaczonych
+    const scored = state.recipes.map(r=>{
+      const matchCount = r.ingredients.filter(ing=>sel.some(s=>ing.name.toLowerCase().includes(s)||s.includes(ing.name.toLowerCase()))).length;
+      const total = r.ingredients.length;
+      return { r, matchCount, total, ratio: matchCount/total };
+    }).filter(x=>x.matchCount>0).sort((a,b)=>b.ratio-a.ratio).slice(0,8);
+
+    if (scored.length===0) {
+      $('#match-results').innerHTML = `<div class="muted">Brak dopasowań — spróbuj zaznaczyć inne składniki</div>`;
+      return;
+    }
+    $('#match-results').innerHTML = scored.map(({r,matchCount,total,ratio})=>`
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:8px;cursor:pointer" data-match-recipe="${r.id}">
+        <div>
+          <div style="font-weight:600">${escapeHTML(r.name)}</div>
+          <div style="font-size:.78rem;color:var(--ink-3)">Masz ${matchCount} z ${total} składników (${Math.round(ratio*100)}%)</div>
+        </div>
+        <button class="btn btn-sm btn-olive">Otwórz</button>
+      </div>
+    `).join('');
+    $$('[data-match-recipe]').forEach(el=>el.onclick = ()=>{ closeModal(); openRecipeDetail(el.dataset.matchRecipe); });
+  }
+
+  showModal({
+    title:'🍳 Ugotuj z tego, co masz',
+    body: render(),
+    foot:`<button class="btn btn-ghost" data-close>Zamknij</button>`,
+    onMount(){
+      function bind(){
+        $$('[data-pi]').forEach(cb=>{
+          cb.onchange = ()=>{
+            if (cb.checked) selected.add(cb.dataset.pi);
+            else selected.delete(cb.dataset.pi);
+            matchRecipes();
+          };
+        });
+      }
+      bind();
+      matchRecipes();
+    }
+  });
+}
+
+/* ===========================================================
+   VIEW: USTAWIENIA
+   =========================================================== */
+function viewSettings(){
+  const s = state.settings;
+  return `
+    <div class="recipes-head">
+      <div>
+        <div class="eyebrow">Konfiguracja</div>
+        <h1>Ustawienia</h1>
+      </div>
+    </div>
+    <div class="settings-grid">
+      <div class="card">
+        <h3>Limity kaloryczne</h3>
+        <p class="muted" style="font-size:.84rem;margin:4px 0 14px">Wartości używane do oceny dziennego planu</p>
+        <label class="field"><span>Dzienny limit (kcal)</span><input type="number" id="s-day" value="${s.kcalLimitDay}"></label>
+        <label class="field"><span>Limit obiad (kcal)</span><input type="number" id="s-obiad" value="${s.kcalLimitObiad}"></label>
+        <label class="field"><span>Limit kolacja (kcal)</span><input type="number" id="s-kolacja" value="${s.kcalLimitKolacja}"></label>
+      </div>
+      <div class="card">
+        <h3>Filtry dietetyczne</h3>
+        <p class="muted" style="font-size:.84rem;margin:4px 0 14px">Domyślne wykluczenia w wyszukiwarce przepisów</p>
+        <label class="field"><span>Alergeny do wykluczenia</span>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            ${ALLERGENS.map(a=>`<label style="display:inline-flex;gap:5px;align-items:center;padding:5px 10px;border:1px solid var(--line);border-radius:100px;cursor:pointer;font-size:.82rem">
+              <input type="checkbox" data-allergen="${a}" ${(s.allergens||[]).includes(a)?'checked':''}> ${a}
+            </label>`).join('')}
+          </div>
+        </label>
+        <label class="field"><span>Preferowana dieta</span>
+          <select id="s-diet">
+            <option value="">— brak —</option>
+            ${DIETS.map(d=>`<option value="${d}" ${s.diet===d?'selected':''}>${d}</option>`).join('')}
+          </select>
+        </label>
+      </div>
+      <div class="card" style="border-color:var(--olive);grid-column:1/-1">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+          <svg width="22" height="22" viewBox="0 0 48 48"><path d="M24 4C13 4 4 13 4 24s9 20 20 20 20-9 20-20S35 4 24 4z" fill="#4285F4"/><path d="M24 4v40" stroke="#fff" stroke-width="2"/><path d="M4 24h40" stroke="#fff" stroke-width="2"/></svg>
+          <h3>Integracja Google Gemini AI</h3>
+        </div>
+        <p class="muted" style="font-size:.84rem;margin:0 0 14px">Potrzebny do: rozpoznawania zdjęć spiżarni, importu przepisów z tekstu, wyszukiwania przepisów, zamienników składników i generowania planu miesięcznego.</p>
+
+        <label class="field"><span>Klucz Gemini API (AIza...)</span>
+          <input type="password" id="s-apikey" value="${escapeHTML(s.apiKey||'')}" placeholder="AIzaSy...">
+        </label>
+
+        <label class="field">
+          <span style="display:flex;justify-content:space-between;align-items:center">
+            <span>Model Gemini <span class="muted">(aktualne na maj 2026)</span></span>
+            <button class="btn btn-sm btn-ghost" id="btn-fetch-models" style="padding:4px 10px;font-size:.74rem">🔄 Pobierz z API</button>
+          </span>
+          <select id="s-model">
+            <optgroup label="Free tier (zalecane)">
+              <option value="gemini-2.5-flash-lite" ${(s.geminiModel||'gemini-2.5-flash-lite')==='gemini-2.5-flash-lite'?'selected':''}>gemini-2.5-flash-lite — 15 RPM, 1000/dzień — NAJLEPSZY DARMOWY</option>
+              <option value="gemini-2.5-flash"      ${s.geminiModel==='gemini-2.5-flash'?'selected':''}>gemini-2.5-flash — 10 RPM, 500/dzień</option>
+              <option value="gemini-2.5-pro"        ${s.geminiModel==='gemini-2.5-pro'?'selected':''}>gemini-2.5-pro — 5 RPM, 100/dzień (najmocniejszy free)</option>
+            </optgroup>
+            <optgroup label="Wymagają płatnego planu (Tier 1+)">
+              <option value="gemini-3-flash-preview"     ${s.geminiModel==='gemini-3-flash-preview'?'selected':''}>gemini-3-flash-preview</option>
+              <option value="gemini-3.1-flash-lite-preview" ${s.geminiModel==='gemini-3.1-flash-lite-preview'?'selected':''}>gemini-3.1-flash-lite-preview</option>
+              <option value="gemini-3.1-pro-preview"     ${s.geminiModel==='gemini-3.1-pro-preview'?'selected':''}>gemini-3.1-pro-preview</option>
+            </optgroup>
+            <optgroup label="⚠ Deprecated (wyłączane 2026-06-01)">
+              <option value="gemini-2.0-flash"      ${s.geminiModel==='gemini-2.0-flash'?'selected':''}>gemini-2.0-flash — DEPRECATED</option>
+              <option value="gemini-2.0-flash-lite" ${s.geminiModel==='gemini-2.0-flash-lite'?'selected':''}>gemini-2.0-flash-lite — DEPRECATED</option>
+            </optgroup>
+          </select>
+        </label>
+
+        <div style="background:var(--olive-soft);border-radius:var(--r-md);padding:10px 14px;font-size:.8rem;color:var(--olive);margin-bottom:14px">
+          💡 <strong>Status maj 2026:</strong> Modele 1.5 i 2.0 są wyłączone/wyłączane. Domyślny <code>gemini-2.5-flash-lite</code> ma najwyższy darmowy throughput (15 req/min, 1000 req/dzień). Kliknij <strong>🔄 Pobierz z API</strong>, aby zobaczyć dokładnie co jest dostępne dla Twojego klucza.
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button class="btn ai-btn btn-sm" id="btn-test-api">⚡ Testuj połączenie</button>
+          <a href="https://aistudio.google.com/app/apikey" target="_blank" class="btn btn-ghost btn-sm">🔗 Google AI Studio — klucz API</a>
+          <a href="https://ai.google.dev/gemini-api/docs/models" target="_blank" class="btn btn-ghost btn-sm">📋 Dokumentacja modeli</a>
+        </div>
+        <p class="muted" style="font-size:.74rem;margin-top:10px">🔒 Klucz przechowywany wyłącznie lokalnie w IndexedDB. Wysyłany tylko do <code>generativelanguage.googleapis.com</code>.</p>
+      </div>
+      <div class="card">
+        <h3>Spiżarnia</h3>
+        <label class="field"><span>Alert „kończące się" (dni)</span><input type="number" id="s-exp" value="${s.expiryAlert}"></label>
+      </div>
+      <div class="card" style="border-color:var(--danger-soft)">
+        <h3 style="color:var(--danger)">Strefa niebezpieczna</h3>
+        <p class="muted" style="font-size:.84rem;margin:4px 0 14px">Czyszczenie danych jest nieodwracalne</p>
+        <button class="btn btn-sm" id="btn-export-all">📦 Eksportuj wszystko (JSON)</button>
+        <button class="btn btn-sm" id="btn-import-all" style="margin-left:8px">📥 Import (JSON)</button>
+        <hr class="divider">
+        <button class="btn btn-sm btn-danger" id="btn-clear-week">Wyczyść plan tego tygodnia</button>
+        <button class="btn btn-sm btn-danger" id="btn-clear-all" style="margin-left:8px">Wyczyść wszystkie dane</button>
+      </div>
+    </div>
+  `;
+}
+
+async function afterSettings(){
+  const s = state.settings;
+  const save = async ()=>{ await DB.put('settings', state.settings); };
+  $('#s-day').oninput = e=>{ s.kcalLimitDay = +e.target.value||1800; save(); };
+  $('#s-obiad').oninput = e=>{ s.kcalLimitObiad = +e.target.value||500; save(); };
+  $('#s-kolacja').oninput = e=>{ s.kcalLimitKolacja = +e.target.value||400; save(); };
+  $('#s-exp').oninput = e=>{ s.expiryAlert = +e.target.value||3; save(); };
+  $('#s-diet').onchange = e=>{ s.diet = e.target.value; save(); };
+  $('#s-apikey').oninput = e=>{ s.apiKey = e.target.value.trim(); save(); };
+  $('#s-model').onchange = e=>{ s.geminiModel = e.target.value; save(); };
+
+  $('#btn-fetch-models').onclick = async ()=>{
+    const btn = $('#btn-fetch-models');
+    const orig = btn.innerHTML;
+    btn.innerHTML = `<span class="ai-spin dark"></span> Pobieram…`;
+    btn.disabled = true;
+    try {
+      const models = await AI.listModels();
+      if (!models.length){
+        toast('Klucz nie ma dostępu do żadnego modelu generateContent','danger');
+        return;
+      }
+      // przebuduj dropdown z faktycznych modeli
+      const sel = $('#s-model');
+      sel.innerHTML = '<optgroup label="✓ Modele dostępne dla Twojego klucza">' + models.map(m=>{
+        const tokens = m.inputTokenLimit ? ` (${Math.round(m.inputTokenLimit/1000)}K ctx)` : '';
+        return `<option value="${escapeHTML(m.name)}" ${m.name===s.geminiModel?'selected':''}>${escapeHTML(m.name)}${tokens}</option>`;
+      }).join('') + '</optgroup>';
+      // jeśli aktualnie wybrany model nie istnieje na liście, ustaw pierwszy
+      if (!models.find(m=>m.name===s.geminiModel)){
+        s.geminiModel = models[0].name;
+        sel.value = s.geminiModel;
+        save();
+      }
+      toast(`✓ Znaleziono ${models.length} modeli. Wybrany: ${s.geminiModel}`,'olive');
+    } catch(e){
+      toast('Błąd pobierania: '+e.message,'danger');
+    } finally {
+      btn.innerHTML = orig;
+      btn.disabled = false;
+    }
+  };
+  $('#btn-test-api').onclick = async ()=>{
+    const btn = $('#btn-test-api');
+    btn.innerHTML = `<span class="ai-spin"></span> Testuję…`;
+    btn.disabled = true;
+    try {
+      const data = await AI.call([{ text: 'Odpowiedz tylko słowem: OK' }], 'Odpowiadasz tylko jednym słowem.');
+      const txt = AI.getText(data);
+      toast('✓ Gemini API działa! Model: ' + AI.MODEL, 'olive');
+    } catch(e){
+      toast('Błąd: ' + e.message, 'danger');
+    } finally {
+      btn.innerHTML = '⚡ Testuj połączenie';
+      btn.disabled = false;
+    }
+  };
+  $$('[data-allergen]').forEach(cb=>cb.onchange = ()=>{
+    s.allergens = $$('[data-allergen]').filter(x=>x.checked).map(x=>x.dataset.allergen);
+    save();
+  });
+
+  $('#btn-export-all').onclick = ()=>{
+    const data = JSON.stringify({
+      version:1, exportedAt: new Date().toISOString(),
+      recipes: state.recipes, mealPlans: state.mealPlans,
+      pantry: state.pantry, shopping: state.shopping, settings: state.settings,
+    }, null, 2);
+    const blob = new Blob([data], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `kuchniapro-backup-${fmtDate(new Date())}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast('Wyeksportowano','olive');
+  };
+
+  $('#btn-import-all').onclick = ()=>{
+    const inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = 'application/json';
+    inp.onchange = async ()=>{
+      const f = inp.files[0]; if (!f) return;
+      try {
+        const txt = await f.text();
+        const data = JSON.parse(txt);
+        if (!confirm('Zaimportować dane? Obecne dane zostaną zastąpione.')) return;
+        for (const st of STORES) await DB.clear(st);
+        for (const r of data.recipes||[])    await DB.put('recipes', r);
+        for (const p of data.mealPlans||[])  await DB.put('mealPlans', p);
+        for (const p of data.pantry||[])     await DB.put('pantry', p);
+        for (const s of data.shopping||[])   await DB.put('shopping', s);
+        if (data.settings) await DB.put('settings', data.settings);
+        await loadAll();
+        render();
+        toast('Zaimportowano','olive');
+      } catch(e) { toast('Błąd: '+e.message,'danger'); }
+    };
+    inp.click();
+  };
+
+  $('#btn-clear-week').onclick = async ()=>{
+    if (!confirm('Wyczyścić plan obecnego tygodnia?')) return;
+    const dates = []; for (let i=0;i<7;i++) dates.push(fmtDate(new Date(state.currentWeek.getTime()+i*dayMs)));
+    const toRemove = state.mealPlans.filter(p=>dates.includes(p.date));
+    for (const p of toRemove) await DB.delete('mealPlans', p.id);
+    state.mealPlans = state.mealPlans.filter(p=>!dates.includes(p.date));
+    toast('Wyczyszczono','olive');
+    render();
+  };
+  $('#btn-clear-all').onclick = async ()=>{
+    if (!confirm('Usunąć WSZYSTKIE dane (przepisy, plan, spiżarnia, lista)?')) return;
+    if (!confirm('Na pewno? To nieodwracalne.')) return;
+    for (const st of STORES) await DB.clear(st);
+    state.recipes = []; state.mealPlans = []; state.pantry = []; state.shopping = [];
+    state.settings = { id:'main', kcalLimitDay:1800, kcalLimitObiad:500, kcalLimitKolacja:400, allergens:[], diet:'', expiryAlert:3 };
+    await DB.put('settings', state.settings);
+    toast('Wyczyszczono wszystko','terra');
+    render();
+  };
+}
+
+/* ===========================================================
+   MODAL HELPERS
+   =========================================================== */
+function showModal({title='', body='', foot='', onMount}){
+  const root = $('#modal-root');
+  root.innerHTML = `
+    <div class="modal-back" id="modal-back">
+      <div class="modal" id="modal">
+        ${title ? `<div class="modal-head"><h3>${escapeHTML(title)}</h3><button class="btn-icon btn-ghost" data-close>✕</button></div>`:''}
+        <div class="modal-body">${body}</div>
+        ${foot ? `<div class="modal-foot">${foot}</div>`:''}
+      </div>
+    </div>
+  `;
+  $('#modal-back').onclick = e=>{ if (e.target.id==='modal-back') closeModal(); };
+  $$('[data-close]', root).forEach(b=>b.onclick = closeModal);
+  if (onMount) onMount();
+}
+function closeModal(){ $('#modal-root').innerHTML = ''; }
+
+/* ===========================================================
+   NAV BINDING
+   =========================================================== */
+$$('#nav-tabs button').forEach(b=>b.onclick = ()=>{ state.view = b.dataset.view; render(); });
+
+document.addEventListener('keydown', e=>{
+  if (e.key==='Escape' && $('#modal-root').children.length) closeModal();
+});
+
+/* ===========================================================
+   BOOT
+   =========================================================== */
+(async function init(){
+  try {
+    await DB.open();
+    await loadAll();
+    await seedIfEmpty();
+    render();
+    console.log('[KuchniaPro] init OK', { recipes: state.recipes.length });
+  } catch(e) {
+    console.error(e);
+    document.body.innerHTML = `<div style="padding:40px;text-align:center"><h2>Błąd inicjalizacji</h2><pre>${e.message}</pre></div>`;
+  }
+})();
+</script>
+</body>
+</html>
