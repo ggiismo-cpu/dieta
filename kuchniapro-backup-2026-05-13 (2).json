@@ -1,0 +1,2873 @@
+{
+  "version": 1,
+  "exportedAt": "2026-05-13T08:04:42.427Z",
+  "recipes": [
+    {
+      "id": "id-mov4x37k-zzr5tl",
+      "createdAt": 1778137099904,
+      "name": "Owsianka jaglana z borówkami",
+      "category": "sniadanie",
+      "servings": 1,
+      "calories": 380,
+      "time": 15,
+      "tags": [
+        "wegetarianskie",
+        "bezglutenowe"
+      ],
+      "ingredients": [
+        {
+          "name": "kasza jaglana",
+          "amount": 60,
+          "unit": "g",
+          "aisle": "sucha"
+        },
+        {
+          "name": "mleko owsiane",
+          "amount": 200,
+          "unit": "ml",
+          "aisle": "nabial"
+        },
+        {
+          "name": "borówki",
+          "amount": 80,
+          "unit": "g",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "miód",
+          "amount": 10,
+          "unit": "g",
+          "aisle": "sucha"
+        },
+        {
+          "name": "migdały płatki",
+          "amount": 10,
+          "unit": "g",
+          "aisle": "sucha"
+        }
+      ],
+      "steps": [
+        "Kaszę jaglaną przepłucz na sicie pod gorącą wodą — usunie to gorzki posmak.",
+        "Wlej do garnka mleko owsiane, dodaj kaszę i gotuj na małym ogniu przez 12 minut.",
+        "Po ugotowaniu przełóż do miski, dodaj borówki, polej miodem, posyp migdałami."
+      ]
+    },
+    {
+      "id": "id-mov4x37l-569hms",
+      "createdAt": 1778137099905,
+      "name": "Kurczak teriyaki z ryżem",
+      "category": "obiad",
+      "servings": 2,
+      "calories": 480,
+      "time": 30,
+      "tags": [
+        "niskokaloryczne"
+      ],
+      "ingredients": [
+        {
+          "name": "pierś z kurczaka",
+          "amount": 300,
+          "unit": "g",
+          "aisle": "mieso"
+        },
+        {
+          "name": "ryż basmati",
+          "amount": 120,
+          "unit": "g",
+          "aisle": "sucha"
+        },
+        {
+          "name": "sos sojowy",
+          "amount": 40,
+          "unit": "ml",
+          "aisle": "sucha"
+        },
+        {
+          "name": "miód",
+          "amount": 20,
+          "unit": "g",
+          "aisle": "sucha"
+        },
+        {
+          "name": "imbir świeży",
+          "amount": 10,
+          "unit": "g",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "czosnek",
+          "amount": 2,
+          "unit": "ząbki",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "sezam",
+          "amount": 10,
+          "unit": "g",
+          "aisle": "sucha"
+        },
+        {
+          "name": "olej",
+          "amount": 15,
+          "unit": "ml",
+          "aisle": "sucha"
+        }
+      ],
+      "steps": [
+        "Ryż wsyp do garnka, zalej 240 ml wody, dodaj szczyptę soli i gotuj 15 minut pod przykryciem.",
+        "Pierś pokrój w paski. Imbir i czosnek zetrzyj na tarce.",
+        "Rozgrzej olej na patelni, smaż kurczaka 6 minut do złotego koloru.",
+        "Wlej sos sojowy z miodem, dodaj imbir i czosnek. Duś 4 minuty aż sos zgęstnieje.",
+        "Podawaj na ryżu, posyp sezamem."
+      ]
+    },
+    {
+      "id": "id-mov4x37m-qwu83n",
+      "createdAt": 1778137099906,
+      "name": "Sałatka z grillowanymi krewetkami",
+      "category": "kolacja",
+      "servings": 1,
+      "calories": 340,
+      "time": 20,
+      "tags": [
+        "niskokaloryczne"
+      ],
+      "ingredients": [
+        {
+          "name": "krewetki obrane",
+          "amount": 150,
+          "unit": "g",
+          "aisle": "mrozonki"
+        },
+        {
+          "name": "mix sałat",
+          "amount": 80,
+          "unit": "g",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "awokado",
+          "amount": 0.5,
+          "unit": "szt",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "pomidorki koktajlowe",
+          "amount": 100,
+          "unit": "g",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "oliwa z oliwek",
+          "amount": 15,
+          "unit": "ml",
+          "aisle": "sucha"
+        },
+        {
+          "name": "cytryna",
+          "amount": 0.5,
+          "unit": "szt",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "czosnek",
+          "amount": 1,
+          "unit": "ząbek",
+          "aisle": "warzywa"
+        }
+      ],
+      "steps": [
+        "Krewetki rozmroź, osusz, skrop oliwą, dopraw solą i czosnkiem.",
+        "Grilluj na rozgrzanej patelni 2 minuty z każdej strony.",
+        "Sałaty rozłóż na talerzu, dodaj pokrojone awokado i pomidorki.",
+        "Ułóż krewetki, skrop sokiem z cytryny i pozostałą oliwą."
+      ]
+    },
+    {
+      "id": "id-mov4x37n-y22wfg",
+      "createdAt": 1778137099907,
+      "name": "Hummus z pieczywem chrupkim",
+      "category": "przekaska",
+      "servings": 2,
+      "calories": 180,
+      "time": 10,
+      "tags": [
+        "weganskie",
+        "wegetarianskie"
+      ],
+      "ingredients": [
+        {
+          "name": "cieciorka z puszki",
+          "amount": 200,
+          "unit": "g",
+          "aisle": "sucha"
+        },
+        {
+          "name": "tahini",
+          "amount": 30,
+          "unit": "g",
+          "aisle": "sucha"
+        },
+        {
+          "name": "cytryna",
+          "amount": 0.5,
+          "unit": "szt",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "czosnek",
+          "amount": 1,
+          "unit": "ząbek",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "oliwa",
+          "amount": 20,
+          "unit": "ml",
+          "aisle": "sucha"
+        },
+        {
+          "name": "pieczywo chrupkie",
+          "amount": 40,
+          "unit": "g",
+          "aisle": "pieczywo"
+        }
+      ],
+      "steps": [
+        "Cieciorkę odsącz, zachowując 2 łyżki zalewy.",
+        "Włóż wszystko do blendera (poza pieczywem), miksuj 90 sekund na gładką masę.",
+        "Przełóż do miseczki, polej oliwą i podawaj z pieczywem."
+      ]
+    },
+    {
+      "id": "id-mov4x37o-edraay",
+      "createdAt": 1778137099908,
+      "name": "Tosty z awokado i jajkiem",
+      "category": "sniadanie",
+      "servings": 1,
+      "calories": 420,
+      "time": 12,
+      "tags": [
+        "wegetarianskie"
+      ],
+      "ingredients": [
+        {
+          "name": "chleb pełnoziarnisty",
+          "amount": 80,
+          "unit": "g",
+          "aisle": "pieczywo"
+        },
+        {
+          "name": "awokado",
+          "amount": 1,
+          "unit": "szt",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "jaja",
+          "amount": 2,
+          "unit": "szt",
+          "aisle": "nabial"
+        },
+        {
+          "name": "cytryna",
+          "amount": 0.25,
+          "unit": "szt",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "chili w płatkach",
+          "amount": 1,
+          "unit": "g",
+          "aisle": "sucha"
+        },
+        {
+          "name": "oliwa",
+          "amount": 5,
+          "unit": "ml",
+          "aisle": "sucha"
+        }
+      ],
+      "steps": [
+        "Jaja wbij na patelnię z odrobiną oliwy, smaż 4 minuty na sadzone.",
+        "Awokado rozgnieć widelcem z sokiem z cytryny i szczyptą soli.",
+        "Chleb opiecz w tosterze. Posmaruj awokado, ułóż jajko, posyp chili."
+      ]
+    },
+    {
+      "id": "id-mov4x37o-qu4yjo",
+      "createdAt": 1778137099908,
+      "name": "Pieczony łosoś z brokułem",
+      "category": "obiad",
+      "servings": 2,
+      "calories": 460,
+      "time": 25,
+      "tags": [
+        "niskokaloryczne",
+        "bezglutenowe",
+        "keto"
+      ],
+      "ingredients": [
+        {
+          "name": "filet z łososia",
+          "amount": 300,
+          "unit": "g",
+          "aisle": "mieso"
+        },
+        {
+          "name": "brokuł",
+          "amount": 400,
+          "unit": "g",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "oliwa",
+          "amount": 25,
+          "unit": "ml",
+          "aisle": "sucha"
+        },
+        {
+          "name": "cytryna",
+          "amount": 1,
+          "unit": "szt",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "czosnek",
+          "amount": 3,
+          "unit": "ząbki",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "koperek",
+          "amount": 5,
+          "unit": "g",
+          "aisle": "warzywa"
+        }
+      ],
+      "steps": [
+        "Piekarnik nagrzej do 200°C.",
+        "Łososia ułóż na blaszce, skrop oliwą, posyp czosnkiem i koperkiem, połóż plastry cytryny.",
+        "Brokuł podziel na różyczki, ułóż obok łososia, skrop oliwą.",
+        "Piecz 18 minut. Łosoś powinien lekko się rozpadać przy nacisku widelcem."
+      ]
+    },
+    {
+      "id": "id-movl11ng-vf88x8",
+      "createdAt": 1778164158364,
+      "name": "Barszcz z Ziemniakami",
+      "category": "obiad",
+      "servings": 4,
+      "calories": 450,
+      "time": 45,
+      "tags": [
+        "tradycyjny",
+        "syte",
+        "warzywny"
+      ],
+      "source": "Domowy przepis",
+      "ingredients": [
+        {
+          "name": "buraki",
+          "amount": 1000,
+          "unit": "g",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "ziemniaki",
+          "amount": 1000,
+          "unit": "g",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "bulion warzywny lub mięsny",
+          "amount": 2250,
+          "unit": "ml",
+          "aisle": "inne"
+        },
+        {
+          "name": "marchewka (do włoszczyzny)",
+          "amount": 2,
+          "unit": "szt",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "pietruszka (do włoszczyzny)",
+          "amount": 1,
+          "unit": "szt",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "seler (do włoszczyzny)",
+          "amount": 1,
+          "unit": "kawałek",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "por (do włoszczyzny)",
+          "amount": 1,
+          "unit": "szt",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "cebula",
+          "amount": 1,
+          "unit": "duża sztuka",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "czosnek",
+          "amount": 3,
+          "unit": "ząbki",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "ocet spirytusowy",
+          "amount": 4,
+          "unit": "łyżki",
+          "aisle": "inne"
+        },
+        {
+          "name": "sok z cytryny",
+          "amount": null,
+          "unit": "do smaku",
+          "aisle": "inne"
+        },
+        {
+          "name": "cukier",
+          "amount": 2,
+          "unit": "łyżki",
+          "aisle": "inne"
+        },
+        {
+          "name": "liście laurowe",
+          "amount": 4,
+          "unit": "szt",
+          "aisle": "inne"
+        },
+        {
+          "name": "ziele angielskie",
+          "amount": 6,
+          "unit": "ziarna",
+          "aisle": "inne"
+        },
+        {
+          "name": "majeranek suszony",
+          "amount": 1,
+          "unit": "łyżka",
+          "aisle": "inne"
+        },
+        {
+          "name": "sól",
+          "amount": null,
+          "unit": "do smaku",
+          "aisle": "inne"
+        },
+        {
+          "name": "pieprz czarny świeżo mielony",
+          "amount": null,
+          "unit": "do smaku",
+          "aisle": "inne"
+        },
+        {
+          "name": "kwaśna śmietana 18%",
+          "amount": null,
+          "unit": "kilka łyżek",
+          "aisle": "nabial"
+        },
+        {
+          "name": "koperek świeży",
+          "amount": null,
+          "unit": "opcjonalnie",
+          "aisle": "warzywa"
+        }
+      ],
+      "steps": [
+        "Buraki dokładnie umyj, obierz i zetrzyj na tarce o grubych oczkach.",
+        "Ziemniaki obierz, umyj i pokrój w kostkę (ok. 2x2 cm).",
+        "Cebulę pokrój w drobną kostkę, a czosnek posiekaj lub przeciśnij przez praskę.",
+        "W dużym garnku zagotuj bulion. Jeśli go nie masz, ugotuj wywar na włoszczyźnie.",
+        "Do gorącego bulionu dodaj liście laurowe i ziele angielskie.",
+        "Następnie wrzuć starte buraki oraz pokrojoną cebulę. Gotuj na średnim ogniu przez około 30-40 minut, aż buraki będą miękkie.",
+        "Ważne: Ziemniaki ugotuj w osobnym garnku w osolonej wodzie do miękkości. Gotowanie ich bezpośrednio w kwaśnej zupie sprawi, że staną się twarde. Po ugotowaniu odcedź je.",
+        "Gdy buraki w zupie są już miękkie, zmniejsz ogień do minimum.",
+        "Dodaj przeciśnięty przez praskę czosnek i majeranek.",
+        "Powoli, po jednej łyżce, dodawaj ocet lub sok z cytryny, za każdym razem mieszając i próbując. Kwas wydobędzie z buraków piękny, intensywny kolor i nada zupie charakterystyczny smak.",
+        "Dodaj cukier, aby zbalansować kwaśny smak. Dopraw solą i pieprzem do smaku.",
+        "Po dodaniu octu/soku z cytryny barszczu nie należy już mocno gotować, a jedynie podgrzewać, aby nie stracił koloru.",
+        "Do głębokich talerzy lub misek nałóż porcję ugotowanych, odcedzonych ziemniaków.",
+        "Zalej ziemniaki gorącym barszczem.",
+        "Na wierzch dodaj solidną łyżkę kwaśnej śmietany i posyp świeżym koperkiem, jeśli lubisz."
+      ]
+    },
+    {
+      "id": "id-movl82ir-g3lyx4",
+      "createdAt": 1778164486083,
+      "name": "Jajecznica z łososiem i awokado",
+      "meal_type": "śniadanie",
+      "description": "Pożywne śniadanie bogate w białko i zdrowe tłuszcze.",
+      "ingredients": [
+        {
+          "item": "Jajka",
+          "quantity": 3,
+          "unit": "szt."
+        },
+        {
+          "item": "Łosoś wędzony",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "item": "Awokado",
+          "quantity": 0.5,
+          "unit": "szt."
+        },
+        {
+          "item": "Chleb żytni pełnoziarnisty",
+          "quantity": 2,
+          "unit": "kromki"
+        },
+        {
+          "item": "Szczypiorek",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Oliwa z oliwek",
+          "quantity": 1,
+          "unit": "łyżeczka"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Na patelni rozgrzej oliwę z oliwek.",
+        "Wbij jajka, dopraw solą i pieprzem, roztrzep widelcem.",
+        "Smaż jajecznicę na małym ogniu, mieszając od czasu do czasu.",
+        "Pod koniec smażenia dodaj pokrojonego w kostkę łososia i wymieszaj.",
+        "Awokado obierz, pokrój w plastry.",
+        "Chleb podpiecz w tosterze lub na suchej patelni.",
+        "Na talerzu ułóż jajecznicę z łososiem, obok plastry awokado i kromki chleba.",
+        "Posyp szczypiorkiem."
+      ]
+    },
+    {
+      "id": "id-movl82ir-uggfuu",
+      "createdAt": 1778164486083,
+      "name": "Owsianka białkowa z odżywką i owocami",
+      "meal_type": "śniadanie",
+      "description": "Szybka i sycąca owsianka z dodatkiem białka.",
+      "ingredients": [
+        {
+          "item": "Płatki owsiane górskie",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "item": "Mleko (lub napój roślinny)",
+          "quantity": 200,
+          "unit": "ml"
+        },
+        {
+          "item": "Odżywka białkowa (np. serwatkowa)",
+          "quantity": 1,
+          "unit": "miarka (ok. 30g)"
+        },
+        {
+          "item": "Nasiona chia",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Owoce (np. jagody, maliny)",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "item": "Orzechy (np. migdały, włoskie)",
+          "quantity": 15,
+          "unit": "g"
+        }
+      ],
+      "instructions": [
+        "Płatki owsiane zalej mlekiem i gotuj na wolnym ogniu przez około 5 minut, aż zgęstnieją.",
+        "Zdejmij z ognia, dodaj odżywkę białkową i dokładnie wymieszaj, aby nie powstały grudki.",
+        "Dodaj nasiona chia, wymieszaj.",
+        "Przełóż owsiankę do miseczki.",
+        "Na wierzchu ułóż świeże owoce i posyp posiekanymi orzechami."
+      ]
+    },
+    {
+      "id": "id-movl82it-g5znik",
+      "createdAt": 1778164486085,
+      "name": "Omlet z kurczakiem i warzywami",
+      "meal_type": "śniadanie",
+      "description": "Syty omlet z dodatkiem chudego mięsa i warzyw.",
+      "ingredients": [
+        {
+          "item": "Jajka",
+          "quantity": 3,
+          "unit": "szt."
+        },
+        {
+          "item": "Pierś z kurczaka (ugotowana lub grillowana)",
+          "quantity": 70,
+          "unit": "g"
+        },
+        {
+          "item": "Papryka czerwona",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "item": "Cebula",
+          "quantity": 20,
+          "unit": "g"
+        },
+        {
+          "item": "Szpinak świeży",
+          "quantity": 30,
+          "unit": "g"
+        },
+        {
+          "item": "Oliwa z oliwek",
+          "quantity": 1,
+          "unit": "łyżeczka"
+        },
+        {
+          "item": "Ser feta",
+          "quantity": 20,
+          "unit": "g"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Pierś kurczaka pokrój w drobną kostkę.",
+        "Cebulę i paprykę pokrój w kostkę.",
+        "Na patelni rozgrzej oliwę, zeszklij cebulę.",
+        "Dodaj paprykę i smaż przez kilka minut.",
+        "Dodaj kurczaka i szpinak, smaż aż szpinak zwiędnie.",
+        "Jajka roztrzep z solą i pieprzem.",
+        "Zalej jajkami warzywa z kurczakiem, zmniejsz ogień.",
+        "Przykryj patelnię i smaż omlet, aż jajka się zetną.",
+        "Przed podaniem posyp pokruszoną fetą."
+      ]
+    },
+    {
+      "id": "id-movl82iu-wj0uuc",
+      "createdAt": 1778164486086,
+      "name": "Kanapki z pastą z tuńczyka i jajka",
+      "meal_type": "śniadanie",
+      "description": "Szybkie i białkowe kanapki.",
+      "ingredients": [
+        {
+          "item": "Chleb żytni pełnoziarnisty",
+          "quantity": 2,
+          "unit": "kromki"
+        },
+        {
+          "item": "Tuńczyk w sosie własnym",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "item": "Jajko ugotowane na twardo",
+          "quantity": 1,
+          "unit": "szt."
+        },
+        {
+          "item": "Jogurt naturalny",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Musztarda",
+          "quantity": 0.5,
+          "unit": "łyżeczki"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Sałata",
+          "quantity": 1,
+          "unit": "liść"
+        }
+      ],
+      "instructions": [
+        "Tuńczyka odsącz z zalewy.",
+        "Jajko obierz i rozgnieć widelcem.",
+        "W miseczce wymieszaj tuńczyka, jajko, jogurt naturalny i musztardę.",
+        "Dopraw solą i pieprzem.",
+        "Chleb posmaruj pastą z tuńczyka.",
+        "Na wierzchu połóż liść sałaty."
+      ]
+    },
+    {
+      "id": "id-movl82iu-yz1ep4",
+      "createdAt": 1778164486086,
+      "name": "Twarożek z rzodkiewką i szczypiorkiem",
+      "meal_type": "śniadanie",
+      "description": "Lekkie i białkowe śniadanie.",
+      "ingredients": [
+        {
+          "item": "Twaróg półtłusty",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "item": "Rzodkiewka",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "item": "Szczypiorek",
+          "quantity": 1,
+          "unit": "pęczek"
+        },
+        {
+          "item": "Jogurt naturalny",
+          "quantity": 2,
+          "unit": "łyżki"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Chleb żytni pełnoziarnisty",
+          "quantity": 1,
+          "unit": "kromka"
+        }
+      ],
+      "instructions": [
+        "Twaróg rozgnieć widelcem.",
+        "Dodaj jogurt naturalny, wymieszaj.",
+        "Rzodkiewkę pokrój w cienkie plasterki, szczypiorek posiekaj.",
+        "Dodaj rzodkiewkę i szczypiorek do twarogu, dopraw solą i pieprzem.",
+        "Wymieszaj całość.",
+        "Podawaj z kromką chleba żytniego."
+      ]
+    },
+    {
+      "id": "id-movl82iv-ixoysl",
+      "createdAt": 1778164486087,
+      "name": "Smoothie białkowe z bananem i masłem orzechowym",
+      "meal_type": "śniadanie",
+      "description": "Energetyzujący koktajl na początek dnia.",
+      "ingredients": [
+        {
+          "item": "Mleko (lub napój roślinny)",
+          "quantity": 250,
+          "unit": "ml"
+        },
+        {
+          "item": "Banan",
+          "quantity": 1,
+          "unit": "szt."
+        },
+        {
+          "item": "Masło orzechowe (bez dodatku cukru)",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Odżywka białkowa (opcjonalnie)",
+          "quantity": 0.5,
+          "unit": "miarki"
+        },
+        {
+          "item": "Szpinak (garść)",
+          "quantity": 20,
+          "unit": "g"
+        }
+      ],
+      "instructions": [
+        "Wszystkie składniki umieść w blenderze.",
+        "Blenduj do uzyskania gładkiej konsystencji.",
+        "W razie potrzeby dodaj więcej mleka, aby uzyskać pożądaną gęstość."
+      ]
+    },
+    {
+      "id": "id-movl82iw-h3rcp9",
+      "createdAt": 1778164486088,
+      "name": "Grillowana pierś z kurczaka z kaszą gryczaną i surówką z brokułów",
+      "meal_type": "obiad",
+      "description": "Klasyczny, wysokobiałkowy obiad.",
+      "ingredients": [
+        {
+          "item": "Pierś z kurczaka",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "item": "Kasza gryczana",
+          "quantity": 60,
+          "unit": "g (suchej)"
+        },
+        {
+          "item": "Brokuły",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "item": "Jogurt naturalny",
+          "quantity": 2,
+          "unit": "łyżki"
+        },
+        {
+          "item": "Czosnek",
+          "quantity": 1,
+          "unit": "ząbek"
+        },
+        {
+          "item": "Oliwa z oliwek",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Sok z cytryny",
+          "quantity": 1,
+          "unit": "łyżeczka"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Pierś z kurczaka natrzyj solą, pieprzem i przeciśniętym czosnkiem. Skrop oliwą.",
+        "Grilluj lub usmaż na patelni grillowej z obu stron na złoty kolor.",
+        "Kaszę gryczaną ugotuj według instrukcji na opakowaniu.",
+        "Brokuły podziel na różyczki, zblanszuj we wrzątku przez 2-3 minuty, następnie przelej zimną wodą.",
+        "W misce wymieszaj brokuły z jogurtem naturalnym, sokiem z cytryny, solą i pieprzem.",
+        "Na talerzu ułóż kaszę gryczaną, grillowaną pierś z kurczaka i surówkę z brokułów."
+      ]
+    },
+    {
+      "id": "id-movl82iw-u100we",
+      "createdAt": 1778164486088,
+      "name": "Placuszki z serka wiejskiego",
+      "meal_type": "śniadanie",
+      "description": "Szybkie i proteinowe placuszki.",
+      "ingredients": [
+        {
+          "item": "Serek wiejski lekki",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "item": "Jajko",
+          "quantity": 1,
+          "unit": "szt."
+        },
+        {
+          "item": "Mąka owsiana (lub pełnoziarnista)",
+          "quantity": 2,
+          "unit": "łyżki"
+        },
+        {
+          "item": "Proszek do pieczenia",
+          "quantity": 0.5,
+          "unit": "łyżeczki"
+        },
+        {
+          "item": "Olej kokosowy (do smażenia)",
+          "quantity": 1,
+          "unit": "łyżeczka"
+        },
+        {
+          "item": "Owoce (do podania)",
+          "quantity": 50,
+          "unit": "g"
+        }
+      ],
+      "instructions": [
+        "Serek wiejski rozgnieć widelcem.",
+        "Dodaj jajko, mąkę i proszek do pieczenia.",
+        "Wymieszaj do uzyskania jednolitej masy.",
+        "Na patelni rozgrzej olej kokosowy.",
+        "Nakładaj porcje ciasta łyżką, formując małe placuszki.",
+        "Smaż na średnim ogniu z obu stron na złoty kolor.",
+        "Podawaj z owocami."
+      ]
+    },
+    {
+      "id": "id-movl82ix-8un61j",
+      "createdAt": 1778164486089,
+      "name": "Łosoś pieczony z warzywami korzeniowymi",
+      "meal_type": "obiad",
+      "description": "Zdrowy i bogaty w kwasy omega-3 posiłek.",
+      "ingredients": [
+        {
+          "item": "Filet z łososia",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "item": "Marchew",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "item": "Pietruszka (korzeń)",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "item": "Seler (korzeń)",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "item": "Oliwa z oliwek",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Rozmaryn (świeży lub suszony)",
+          "quantity": 1,
+          "unit": "gałązka"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Warzywa obierz, pokrój w kostkę.",
+        "W misce wymieszaj warzywa z oliwą z oliwek, solą, pieprzem i rozmarynem.",
+        "Przełóż warzywa na blachę wyłożoną papierem do pieczenia.",
+        "Piecz w temperaturze 180°C przez około 20 minut.",
+        "Filet z łososia dopraw solą i pieprzem.",
+        "Po 20 minutach pieczenia dodaj łososia do blachy z warzywami.",
+        "Piecz całość przez kolejne 12-15 minut, aż łosoś będzie gotowy."
+      ]
+    },
+    {
+      "id": "id-movl82ix-9uhpo6",
+      "createdAt": 1778164486089,
+      "name": "Gulasz wołowy z ciecierzycą",
+      "meal_type": "obiad",
+      "description": "Syty i aromatyczny gulasz.",
+      "ingredients": [
+        {
+          "item": "Mięso wołowe (np. łopatka)",
+          "quantity": 120,
+          "unit": "g"
+        },
+        {
+          "item": "Ciecierzyca gotowana",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "item": "Cebula",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "item": "Marchew",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "item": "Pomidory krojone z puszki",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "item": "Bulion wołowy",
+          "quantity": 150,
+          "unit": "ml"
+        },
+        {
+          "item": "Olej rzepakowy",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Papryka słodka mielona",
+          "quantity": 1,
+          "unit": "łyżeczka"
+        },
+        {
+          "item": "Majeranek",
+          "quantity": 0.5,
+          "unit": "łyżeczki"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Mięso wołowe pokrój w kostkę.",
+        "Cebulę i marchew pokrój w kostkę.",
+        "W garnku rozgrzej olej, zeszklij cebulę.",
+        "Dodaj mięso, obsmaż z każdej strony.",
+        "Dodaj marchew, paprykę, majeranek, sól i pieprz. Smaż przez minutę.",
+        "Dodaj pomidory z puszki i bulion. Wymieszaj.",
+        "Duś pod przykryciem na małym ogniu przez około 1.5-2 godziny, aż mięso będzie miękkie.",
+        "Pod koniec gotowania dodaj ciecierzycę i gotuj jeszcze 10 minut."
+      ]
+    },
+    {
+      "id": "id-movl82iy-8n9gtn",
+      "createdAt": 1778164486090,
+      "name": "Dorsz pieczony z ziołami i cytryną, podany z quinoa",
+      "meal_type": "obiad",
+      "description": "Lekki i dietetyczny posiłek.",
+      "ingredients": [
+        {
+          "item": "Filet z dorsza",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "item": "Quinoa",
+          "quantity": 50,
+          "unit": "g (suchej)"
+        },
+        {
+          "item": "Cytryna",
+          "quantity": 0.5,
+          "unit": "szt."
+        },
+        {
+          "item": "Koperek",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Pietruszka natka",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Oliwa z oliwek",
+          "quantity": 1,
+          "unit": "łyżeczka"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Quinoa ugotuj według instrukcji na opakowaniu.",
+        "Filet z dorsza ułóż na blasze wyłożonej papierem do pieczenia.",
+        "Ryba skrop oliwą z oliwek, dopraw solą i pieprzem.",
+        "Na wierzchu połóż plasterki cytryny, posyp posiekanym koperkiem i natką pietruszki.",
+        "Piecz w temperaturze 180°C przez około 15-20 minut, aż ryba będzie gotowa.",
+        "Podawaj z ugotowaną quinoa."
+      ]
+    },
+    {
+      "id": "id-movl82iz-l8vblu",
+      "createdAt": 1778164486091,
+      "name": "Kotlety z indyka z kaszą jaglaną i fasolką szparagową",
+      "meal_type": "obiad",
+      "description": "Zdrowy obiad z chudym mięsem.",
+      "ingredients": [
+        {
+          "item": "Mięso mielone z indyka",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "item": "Kasza jaglana",
+          "quantity": 60,
+          "unit": "g (suchej)"
+        },
+        {
+          "item": "Fasolka szparagowa",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "item": "Cebula",
+          "quantity": 30,
+          "unit": "g"
+        },
+        {
+          "item": "Jajko",
+          "quantity": 0.5,
+          "unit": "szt."
+        },
+        {
+          "item": "Bułka tarta pełnoziarnista",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Olej rzepakowy",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Kasza jaglana ugotuj według instrukcji na opakowaniu.",
+        "Fasolkę szparagową ugotuj na parze lub w osolonej wodzie.",
+        "Cebulę drobno posiekaj.",
+        "W misce wymieszaj mięso mielone z indyka z posiekaną cebulą, połówką jajka, bułką tartą, solą i pieprzem.",
+        "Uformuj kotlety.",
+        "Na patelni rozgrzej olej, usmaż kotlety z obu stron na złoty kolor.",
+        "Podawaj kotlety z kaszą jaglaną i fasolką szparagową."
+      ]
+    },
+    {
+      "id": "id-movl82iz-qiwrp3",
+      "createdAt": 1778164486091,
+      "name": "Sałatka z kurczakiem, jajkiem i warzywami",
+      "meal_type": "obiad",
+      "description": "Lekka i sycąca sałatka bogata w białko.",
+      "ingredients": [
+        {
+          "item": "Pierś z kurczaka (ugotowana lub grillowana)",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "item": "Jajka gotowane na twardo",
+          "quantity": 2,
+          "unit": "szt."
+        },
+        {
+          "item": "Mix sałat",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "item": "Pomidor",
+          "quantity": 1,
+          "unit": "szt."
+        },
+        {
+          "item": "Ogórek świeży",
+          "quantity": 0.5,
+          "unit": "szt."
+        },
+        {
+          "item": "Papryka czerwona",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "item": "Jogurt naturalny",
+          "quantity": 2,
+          "unit": "łyżki"
+        },
+        {
+          "item": "Musztarda",
+          "quantity": 0.5,
+          "unit": "łyżeczki"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Kurczaka pokrój w kostkę.",
+        "Jajka pokrój w ćwiartki.",
+        "Pomidora i ogórka pokrój w kostkę.",
+        "Paprykę pokrój w kostkę.",
+        "W dużej misce wymieszaj mix sałat, kurczaka, jajka, pomidora, ogórka i paprykę.",
+        "W małej miseczce wymieszaj jogurt naturalny z musztardą, solą i pieprzem, tworząc sos.",
+        "Polej sałatkę sosem i delikatnie wymieszaj."
+      ]
+    },
+    {
+      "id": "id-movl82j0-bgwxlk",
+      "createdAt": 1778164486092,
+      "name": "Zupa krem z soczewicy z dodatkiem kurczaka",
+      "meal_type": "obiad",
+      "description": "Pożywna i rozgrzewająca zupa.",
+      "ingredients": [
+        {
+          "item": "Czerwona soczewica",
+          "quantity": 80,
+          "unit": "g"
+        },
+        {
+          "item": "Pierś z kurczaka (ugotowana)",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "item": "Marchew",
+          "quantity": 1,
+          "unit": "szt."
+        },
+        {
+          "item": "Cebula",
+          "quantity": 0.5,
+          "unit": "szt."
+        },
+        {
+          "item": "Czosnek",
+          "quantity": 1,
+          "unit": "ząbek"
+        },
+        {
+          "item": "Bulion warzywny",
+          "quantity": 500,
+          "unit": "ml"
+        },
+        {
+          "item": "Oliwa z oliwek",
+          "quantity": 1,
+          "unit": "łyżeczka"
+        },
+        {
+          "item": "Kumin",
+          "quantity": 0.5,
+          "unit": "łyżeczki"
+        },
+        {
+          "item": "Kolendra mielona",
+          "quantity": 0.5,
+          "unit": "łyżeczki"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Soczewicę przepłucz.",
+        "Cebulę, marchewkę i czosnek pokrój w kostkę.",
+        "W garnku rozgrzej oliwę, zeszklij cebulę.",
+        "Dodaj marchewkę i czosnek, smaż przez chwilę.",
+        "Dodaj soczewicę, kumin, kolendrę, sól i pieprz.",
+        "Zalej bulionem warzywnym.",
+        "Gotuj na wolnym ogniu przez około 20 minut, aż soczewica i warzywa będą miękkie.",
+        "Zblenduj zupę na gładki krem.",
+        "Dodaj pokrojonego w kostkę kurczaka i podgrzej."
+      ]
+    },
+    {
+      "id": "id-movl82j0-x7xfa3",
+      "createdAt": 1778164486092,
+      "name": "Makaron pełnoziarnisty z sosem bolońskim z chudego mięsa",
+      "meal_type": "obiad",
+      "description": "Klasyczne danie w zdrowszej wersji.",
+      "ingredients": [
+        {
+          "item": "Makaron pełnoziarnisty",
+          "quantity": 70,
+          "unit": "g (suchego)"
+        },
+        {
+          "item": "Mięso mielone wołowe (chude)",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "item": "Cebula",
+          "quantity": 40,
+          "unit": "g"
+        },
+        {
+          "item": "Czosnek",
+          "quantity": 1,
+          "unit": "ząbek"
+        },
+        {
+          "item": "Pomidory krojone z puszki",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "item": "Marchewka starta",
+          "quantity": 30,
+          "unit": "g"
+        },
+        {
+          "item": "Oliwa z oliwek",
+          "quantity": 1,
+          "unit": "łyżeczka"
+        },
+        {
+          "item": "Oregano",
+          "quantity": 0.5,
+          "unit": "łyżeczki"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Makaron ugotuj al dente według instrukcji na opakowaniu.",
+        "Cebulę i czosnek drobno posiekaj.",
+        "W garnku rozgrzej oliwę, zeszklij cebulę i czosnek.",
+        "Dodaj mięso mielone, smaż, rozdrabniając widelcem, aż zmieni kolor.",
+        "Dodaj startą marchewkę, pomidory z puszki, oregano, sól i pieprz.",
+        "Duś sos na wolnym ogniu przez około 20-30 minut.",
+        "Podawaj sos boloński z ugotowanym makaronem."
+      ]
+    },
+    {
+      "id": "id-movl82j1-20insr",
+      "createdAt": 1778164486093,
+      "name": "Kebab z kurczaka w tortilli pełnoziarnistej z warzywami",
+      "meal_type": "obiad",
+      "description": "Domowa wersja kebaba, bogata w białko.",
+      "ingredients": [
+        {
+          "item": "Pierś z kurczaka",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "item": "Tortilla pełnoziarnista",
+          "quantity": 1,
+          "unit": "szt."
+        },
+        {
+          "item": "Sałata lodowa",
+          "quantity": 30,
+          "unit": "g"
+        },
+        {
+          "item": "Pomidor",
+          "quantity": 0.5,
+          "unit": "szt."
+        },
+        {
+          "item": "Ogórek kiszony",
+          "quantity": 1,
+          "unit": "szt."
+        },
+        {
+          "item": "Cebula czerwona",
+          "quantity": 20,
+          "unit": "g"
+        },
+        {
+          "item": "Jogurt naturalny",
+          "quantity": 2,
+          "unit": "łyżki"
+        },
+        {
+          "item": "Czosnek",
+          "quantity": 0.5,
+          "unit": "ząbka"
+        },
+        {
+          "item": "Przyprawa do kebaba",
+          "quantity": 1,
+          "unit": "łyżeczka"
+        },
+        {
+          "item": "Oliwa z oliwek",
+          "quantity": 1,
+          "unit": "łyżeczka"
+        }
+      ],
+      "instructions": [
+        "Pierś kurczaka pokrój w kostkę, dopraw przyprawą do kebaba i skrop oliwą. Odstaw na 15 minut.",
+        "Kurczaka usmaż na patelni.",
+        "Warzywa pokrój: sałatę poszatkuj, pomidora i ogórka w kostkę, cebulę w piórka.",
+        "Przygotuj sos: jogurt naturalny wymieszaj z przeciśniętym czosnkiem, solą i pieprzem.",
+        "Tortillę podgrzej lekko na suchej patelni.",
+        "Na tortilli ułóż sałatę, kurczaka, warzywa i polej sosem jogurtowym.",
+        "Zwiń tortillę."
+      ]
+    },
+    {
+      "id": "id-movl82j1-3dzzur",
+      "createdAt": 1778164486093,
+      "name": "Kurczak pieczony w ziołach z pieczonymi batatami",
+      "meal_type": "obiad",
+      "description": "Pożywny i aromatyczny posiłek.",
+      "ingredients": [
+        {
+          "item": "Udko z kurczaka bez skóry",
+          "quantity": 1,
+          "unit": "szt. (ok. 150g)"
+        },
+        {
+          "item": "Batat",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "item": "Oliwa z oliwek",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Zioła prowansalskie",
+          "quantity": 1,
+          "unit": "łyżeczka"
+        },
+        {
+          "item": "Czosnek",
+          "quantity": 1,
+          "unit": "ząbek"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Batata obierz, pokrój w kostkę.",
+        "W misce wymieszaj bataty z połową oliwy, ziołami, przeciśniętym czosnkiem, solą i pieprzem.",
+        "Przełóż bataty na blachę wyłożoną papierem do pieczenia.",
+        "Udko z kurczaka natrzyj pozostałą oliwą, solą, pieprzem i ziołami.",
+        "Ułóż kurczaka na blasze z batatami.",
+        "Piecz w temperaturze 190°C przez około 35-40 minut, aż kurczak będzie upieczony, a bataty miękkie."
+      ]
+    },
+    {
+      "id": "id-movl82j1-brmmjx",
+      "createdAt": 1778164486093,
+      "name": "Polędwiczki wieprzowe w sosie grzybowym z kaszą pęczakiem",
+      "meal_type": "obiad",
+      "description": "Elegancki i sycący obiad.",
+      "ingredients": [
+        {
+          "item": "Polędwiczka wieprzowa",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "item": "Kasza pęczak",
+          "quantity": 60,
+          "unit": "g (suchej)"
+        },
+        {
+          "item": "Pieczarki",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "item": "Cebula",
+          "quantity": 30,
+          "unit": "g"
+        },
+        {
+          "item": "Śmietanka 12%",
+          "quantity": 50,
+          "unit": "ml"
+        },
+        {
+          "item": "Olej rzepakowy",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Tymianek",
+          "quantity": 0.5,
+          "unit": "łyżeczki"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Kasza pęczak ugotuj według instrukcji na opakowaniu.",
+        "Polędwiczkę oczyść, pokrój w grube plastry. Dopraw solą i pieprzem.",
+        "Na patelni rozgrzej połowę oleju, obsmaż polędwiczki z każdej strony. Odłóż na bok.",
+        "Na tej samej patelni rozgrzej resztę oleju, zeszklij cebulę.",
+        "Dodaj pokrojone pieczarki, smaż aż odparuje woda.",
+        "Dodaj tymianek, sól i pieprz.",
+        "Wlej śmietankę, zagotuj.",
+        "Włóż polędwiczki z powrotem do sosu, duś pod przykryciem przez około 10-15 minut, aż mięso będzie miękkie.",
+        "Podawaj polędwiczki w sosie grzybowym z kaszą pęczak."
+      ]
+    },
+    {
+      "id": "id-movl82j2-3cb0gf",
+      "createdAt": 1778164486094,
+      "name": "Chili con carne z indyka",
+      "meal_type": "obiad",
+      "description": "Rozgrzewające i sycące danie.",
+      "ingredients": [
+        {
+          "item": "Mięso mielone z indyka",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "item": "Czerwona fasola z puszki",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "item": "Kukurydza z puszki",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "item": "Cebula",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "item": "Czosnek",
+          "quantity": 1,
+          "unit": "ząbek"
+        },
+        {
+          "item": "Pomidory krojone z puszki",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "item": "Bulion wołowy",
+          "quantity": 100,
+          "unit": "ml"
+        },
+        {
+          "item": "Oliwa z oliwek",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Papryka słodka mielona",
+          "quantity": 1,
+          "unit": "łyżeczka"
+        },
+        {
+          "item": "Chili w proszku",
+          "quantity": 0.5,
+          "unit": "łyżeczki (lub do smaku)"
+        },
+        {
+          "item": "Kumin",
+          "quantity": 0.5,
+          "unit": "łyżeczki"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Cebulę i czosnek drobno posiekaj.",
+        "W garnku rozgrzej oliwę, zeszklij cebulę i czosnek.",
+        "Dodaj mięso mielone z indyka, smaż, rozdrabniając widelcem, aż zmieni kolor.",
+        "Dodaj paprykę, chili, kumin, sól i pieprz. Smaż przez minutę.",
+        "Dodaj pomidory z puszki i bulion. Wymieszaj.",
+        "Duś pod przykryciem na małym ogniu przez około 20 minut.",
+        "Dodaj odsączoną fasolę i kukurydzę. Gotuj jeszcze 10 minut."
+      ]
+    },
+    {
+      "id": "id-movl82j2-e0b4u2",
+      "createdAt": 1778164486094,
+      "name": "Pierś z indyka duszona w sosie jogurtowo-ziołowym z ryżem brązowym",
+      "meal_type": "obiad",
+      "description": "Delikatny i aromatyczny posiłek.",
+      "ingredients": [
+        {
+          "item": "Pierś z indyka",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "item": "Ryż brązowy",
+          "quantity": 50,
+          "unit": "g (suchego)"
+        },
+        {
+          "item": "Jogurt naturalny",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "item": "Bulion drobiowy",
+          "quantity": 100,
+          "unit": "ml"
+        },
+        {
+          "item": "Cebula",
+          "quantity": 30,
+          "unit": "g"
+        },
+        {
+          "item": "Czosnek",
+          "quantity": 1,
+          "unit": "ząbek"
+        },
+        {
+          "item": "Koperek",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Pietruszka natka",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Oliwa z oliwek",
+          "quantity": 1,
+          "unit": "łyżeczka"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Ryż brązowy ugotuj według instrukcji na opakowaniu.",
+        "Pierś z indyka pokrój w kostkę. Dopraw solą i pieprzem.",
+        "Cebulę i czosnek drobno posiekaj.",
+        "W garnku rozgrzej oliwę, zeszklij cebulę i czosnek.",
+        "Dodaj mięso indyka, obsmaż z każdej strony.",
+        "Dodaj bulion, gotuj pod przykryciem przez 15 minut.",
+        "Wymieszaj jogurt naturalny z posiekanym koperkiem i natką pietruszki, solą i pieprzem.",
+        "Dodaj sos jogurtowy do garnka z indykiem, wymieszaj i podgrzej, nie gotuj.",
+        "Podawaj duszona pierś z ryżem brązowym."
+      ]
+    },
+    {
+      "id": "id-movl82j3-r6hadp",
+      "createdAt": 1778164486095,
+      "name": "Pieczony dorsz z warzywami po prowansalsku",
+      "meal_type": "obiad",
+      "description": "Lekki i aromatyczny posiłek.",
+      "ingredients": [
+        {
+          "item": "Filet z dorsza",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "item": "Cukinia",
+          "quantity": 70,
+          "unit": "g"
+        },
+        {
+          "item": "Papryka czerwona",
+          "quantity": 70,
+          "unit": "g"
+        },
+        {
+          "item": "Pomidorek koktajlowy",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "item": "Cebula czerwona",
+          "quantity": 30,
+          "unit": "g"
+        },
+        {
+          "item": "Oliwa z oliwek",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Zioła prowansalskie",
+          "quantity": 1,
+          "unit": "łyżeczka"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Warzywa pokrój w kostkę (pomidorki przekrój na pół).",
+        "W misce wymieszaj warzywa z oliwą z oliwek, ziołami prowansalskimi, solą i pieprzem.",
+        "Przełóż warzywa na blachę wyłożoną papierem do pieczenia.",
+        "Piecz w temperaturze 180°C przez około 15 minut.",
+        "Filet z dorsza dopraw solą i pieprzem.",
+        "Po 15 minutach pieczenia dodaj dorsza do blachy z warzywami.",
+        "Piecz całość przez kolejne 15-20 minut, aż ryba będzie gotowa."
+      ]
+    },
+    {
+      "id": "id-movl82j4-cek3cs",
+      "createdAt": 1778164486096,
+      "name": "Pierogi z soczewicy",
+      "meal_type": "obiad",
+      "description": "Wegańska alternatywa dla tradycyjnych pierogów, bogata w białko.",
+      "ingredients": [
+        {
+          "item": "Mąka pszenna pełnoziarnista",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "item": "Czerwona soczewica",
+          "quantity": 100,
+          "unit": "g (suchej)"
+        },
+        {
+          "item": "Cebula",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "item": "Czosnek",
+          "quantity": 1,
+          "unit": "ząbek"
+        },
+        {
+          "item": "Olej rzepakowy",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Majeranek",
+          "quantity": 0.5,
+          "unit": "łyżeczki"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Woda",
+          "quantity": "do ciasta"
+        }
+      ],
+      "instructions": [
+        "Soczewicę ugotuj do miękkości, odcedź.",
+        "Cebulę i czosnek posiekaj, zeszklij na oleju.",
+        "Dodaj ugotowaną soczewicę, majeranek, sól i pieprz. Rozgnieć widelcem, wymieszaj.",
+        "Z mąki, szczypty soli i wody zagnieć elastyczne ciasto na pierogi.",
+        "Ciasto rozwałkuj, wycinaj kółka, nakładaj farsz, formuj pierogi.",
+        "Pierogi gotuj we wrzącej, osolonej wodzie przez około 3-4 minuty od wypłynięcia.",
+        "Podawaj polane odrobiną oleju lub z ulubionym sosem."
+      ]
+    },
+    {
+      "id": "id-movl82j4-xpokqq",
+      "createdAt": 1778164486096,
+      "name": "Karkówka pieczona w ziołach z kaszą bulgur",
+      "meal_type": "obiad",
+      "description": "Syty i aromatyczny posiłek.",
+      "ingredients": [
+        {
+          "item": "Karkówka wieprzowa",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "item": "Kasza bulgur",
+          "quantity": 60,
+          "unit": "g (suchej)"
+        },
+        {
+          "item": "Cebula",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "item": "Czosnek",
+          "quantity": 1,
+          "unit": "ząbek"
+        },
+        {
+          "item": "Oliwa z oliwek",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Zioła prowansalskie",
+          "quantity": 1,
+          "unit": "łyżeczka"
+        },
+        {
+          "item": "Papryka słodka",
+          "quantity": 0.5,
+          "unit": "łyżeczki"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Kasza bulgur ugotuj według instrukcji na opakowaniu.",
+        "Karkówkę pokrój w grube plastry. Dopraw solą, pieprzem, ziołami i papryką.",
+        "Cebulę pokrój w piórka, czosnek posiekaj.",
+        "Na patelni rozgrzej oliwę, obsmaż karkówkę z obu stron.",
+        "Dodaj cebulę i czosnek, smaż chwilę.",
+        "Przełóż wszystko do naczynia żaroodpornego.",
+        "Przykryj i piecz w temperaturze 180°C przez około 45-60 minut, aż mięso będzie miękkie.",
+        "Podawaj z kaszą bulgur."
+      ]
+    },
+    {
+      "id": "id-movl82j5-gciig9",
+      "createdAt": 1778164486097,
+      "name": "Serek wiejski z orzechami i miodem",
+      "meal_type": "przekąska",
+      "description": "Szybka i proteinowa przekąska.",
+      "ingredients": [
+        {
+          "item": "Serek wiejski lekki",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "item": "Orzechy włoskie",
+          "quantity": 15,
+          "unit": "g"
+        },
+        {
+          "item": "Miód",
+          "quantity": 1,
+          "unit": "łyżeczka"
+        }
+      ],
+      "instructions": [
+        "Serek wiejski przełóż do miseczki.",
+        "Orzechy posiekaj.",
+        "Dodaj orzechy do serka, polej miodem."
+      ]
+    },
+    {
+      "id": "id-movl82j5-ocwayc",
+      "createdAt": 1778164486097,
+      "name": "Jajka na twardo z awokado",
+      "meal_type": "przekąska",
+      "description": "Zdrowa przekąska bogata w białko i tłuszcze.",
+      "ingredients": [
+        {
+          "item": "Jajka gotowane na twardo",
+          "quantity": 2,
+          "unit": "szt."
+        },
+        {
+          "item": "Awokado",
+          "quantity": 0.5,
+          "unit": "szt."
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Jajka obierz.",
+        "Awokado obierz, pokrój w kostkę.",
+        "Na talerzyku ułóż jajka i awokado.",
+        "Dopraw solą i pieprzem."
+      ]
+    },
+    {
+      "id": "id-movl82j6-5p8kij",
+      "createdAt": 1778164486098,
+      "name": "Skyr z owocami leśnymi",
+      "meal_type": "przekąska",
+      "description": "Białkowa przekąska.",
+      "ingredients": [
+        {
+          "item": "Skyr naturalny",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "item": "Owoce leśne (mrożone lub świeże)",
+          "quantity": 50,
+          "unit": "g"
+        }
+      ],
+      "instructions": [
+        "Skyr przełóż do miseczki.",
+        "Na wierzchu ułóż owoce leśne."
+      ]
+    },
+    {
+      "id": "id-movl82j6-eaykan",
+      "createdAt": 1778164486098,
+      "name": "Garść migdałów i jabłko",
+      "meal_type": "przekąska",
+      "description": "Prosta i zdrowa przekąska.",
+      "ingredients": [
+        {
+          "item": "Migdały",
+          "quantity": 30,
+          "unit": "g"
+        },
+        {
+          "item": "Jabłko",
+          "quantity": 1,
+          "unit": "szt."
+        }
+      ],
+      "instructions": [
+        "Jabłko umyj i pokrój.",
+        "Zjedz jabłko z garścią migdałów."
+      ]
+    },
+    {
+      "id": "id-movl82j7-oug7ku",
+      "createdAt": 1778164486099,
+      "name": "Łosoś pieczony z brokułami",
+      "meal_type": "kolacja",
+      "description": "Lekka kolacja bogata w białko i omega-3.",
+      "ingredients": [
+        {
+          "item": "Filet z łososia",
+          "quantity": 120,
+          "unit": "g"
+        },
+        {
+          "item": "Brokuły",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "item": "Oliwa z oliwek",
+          "quantity": 1,
+          "unit": "łyżeczka"
+        },
+        {
+          "item": "Sok z cytryny",
+          "quantity": 1,
+          "unit": "łyżeczka"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Brokuły podziel na różyczki, zblanszuj.",
+        "Filet z łososia ułóż na blasze wyłożonej papierem do pieczenia.",
+        "Skrop łososia oliwą, sokiem z cytryny, dopraw solą i pieprzem.",
+        "Obok łososia ułóż brokuły, skrop oliwą, dopraw solą i pieprzem.",
+        "Piecz w temperaturze 180°C przez około 15-20 minut, aż łosoś będzie gotowy."
+      ]
+    },
+    {
+      "id": "id-movl82j7-r9wi4d",
+      "createdAt": 1778164486099,
+      "name": "Sałatka z grillowanym serem halloumi i warzywami",
+      "meal_type": "kolacja",
+      "description": "Syty i lekki posiłek.",
+      "ingredients": [
+        {
+          "item": "Ser halloumi",
+          "quantity": 80,
+          "unit": "g"
+        },
+        {
+          "item": "Mix sałat",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "item": "Pomidor",
+          "quantity": 1,
+          "unit": "szt."
+        },
+        {
+          "item": "Ogórek",
+          "quantity": 0.5,
+          "unit": "szt."
+        },
+        {
+          "item": "Papryka żółta",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "item": "Oliwa z oliwek",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Ocet balsamiczny",
+          "quantity": 1,
+          "unit": "łyżeczka"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Ser halloumi pokrój w plastry, grilluj na suchej patelni z obu stron.",
+        "Warzywa pokrój w kostkę.",
+        "W misce wymieszaj mix sałat, warzywa.",
+        "Dodaj grillowany ser halloumi.",
+        "Przygotuj sos: wymieszaj oliwę z octem balsamicznym, solą i pieprzem.",
+        "Polej sałatkę sosem i delikatnie wymieszaj."
+      ]
+    },
+    {
+      "id": "id-movl82j8-h8e5kr",
+      "createdAt": 1778164486100,
+      "name": "Zupa krem z brokułów z grzankami pełnoziarnistymi",
+      "meal_type": "kolacja",
+      "description": "Lekka i pożywna zupa.",
+      "ingredients": [
+        {
+          "item": "Brokuły",
+          "quantity": 300,
+          "unit": "g"
+        },
+        {
+          "item": "Ziemniak",
+          "quantity": 1,
+          "unit": "szt. (mały)"
+        },
+        {
+          "item": "Cebula",
+          "quantity": 0.5,
+          "unit": "szt."
+        },
+        {
+          "item": "Czosnek",
+          "quantity": 1,
+          "unit": "ząbek"
+        },
+        {
+          "item": "Bulion warzywny",
+          "quantity": 500,
+          "unit": "ml"
+        },
+        {
+          "item": "Oliwa z oliwek",
+          "quantity": 1,
+          "unit": "łyżeczka"
+        },
+        {
+          "item": "Chleb pełnoziarnisty",
+          "quantity": 1,
+          "unit": "kromka"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Brokuły podziel na różyczki.",
+        "Ziemniaka obierz, pokrój w kostkę.",
+        "Cebulę i czosnek posiekaj.",
+        "W garnku rozgrzej oliwę, zeszklij cebulę i czosnek.",
+        "Dodaj brokuły i ziemniaka, zalej bulionem.",
+        "Gotuj do miękkości warzyw (około 15-20 minut).",
+        "Zblenduj zupę na gładki krem, dopraw solą i pieprzem.",
+        "Chleb pokrój w kostkę, podpiecz w tosterze lub na suchej patelni, tworząc grzanki."
+      ]
+    },
+    {
+      "id": "id-movl82j8-yg63kh",
+      "createdAt": 1778164486100,
+      "name": "Omlet z tuńczykiem i warzywami",
+      "meal_type": "kolacja",
+      "description": "Szybka i białkowa kolacja.",
+      "ingredients": [
+        {
+          "item": "Jajka",
+          "quantity": 3,
+          "unit": "szt."
+        },
+        {
+          "item": "Tuńczyk w sosie własnym",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "item": "Cebula",
+          "quantity": 20,
+          "unit": "g"
+        },
+        {
+          "item": "Papryka czerwona",
+          "quantity": 30,
+          "unit": "g"
+        },
+        {
+          "item": "Oliwa z oliwek",
+          "quantity": 1,
+          "unit": "łyżeczka"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Tuńczyka odsącz z zalewy.",
+        "Cebulę i paprykę pokrój w drobną kostkę.",
+        "Na patelni rozgrzej oliwę, zeszklij cebulę i paprykę.",
+        "Dodaj tuńczyka, wymieszaj.",
+        "Jajka roztrzep z solą i pieprzem, zalej warzywa z tuńczykiem.",
+        "Smaż omlet na małym ogniu pod przykryciem, aż jajka się zetną."
+      ]
+    },
+    {
+      "id": "id-movl82j9-8bcjeo",
+      "createdAt": 1778164486101,
+      "name": "Twarożek z warzywami i jajkiem",
+      "meal_type": "kolacja",
+      "description": "Lekka i białkowa kolacja.",
+      "ingredients": [
+        {
+          "item": "Twaróg półtłusty",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "item": "Jajko gotowane na twardo",
+          "quantity": 1,
+          "unit": "szt."
+        },
+        {
+          "item": "Rzodkiewka",
+          "quantity": 30,
+          "unit": "g"
+        },
+        {
+          "item": "Szczypiorek",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Jogurt naturalny",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Twaróg rozgnieć widelcem, dodaj jogurt naturalny, wymieszaj.",
+        "Jajko drobno posiekaj.",
+        "Rzodkiewkę i szczypiorek posiekaj.",
+        "Dodaj jajko, rzodkiewkę i szczypiorek do twarogu.",
+        "Dopraw solą i pieprzem, wymieszaj."
+      ]
+    },
+    {
+      "id": "id-movl82ja-072cqa",
+      "createdAt": 1778164486102,
+      "name": "Krewetki z czosnkiem i pietruszką, podane z cukinią",
+      "meal_type": "kolacja",
+      "description": "Lekka i niskowęglowodanowa kolacja.",
+      "ingredients": [
+        {
+          "item": "Krewetki (obrane)",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "item": "Cukinia",
+          "quantity": 1,
+          "unit": "szt. (średnia)"
+        },
+        {
+          "item": "Czosnek",
+          "quantity": 2,
+          "unit": "ząbki"
+        },
+        {
+          "item": "Oliwa z oliwek",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Pietruszka natka",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Cukinię zetrzyj na grubych oczkach lub pokrój w cienkie wstążki (makaron cukiniowy).",
+        "Czosnek drobno posiekaj, pietruszkę posiekaj.",
+        "Na patelni rozgrzej oliwę, dodaj czosnek, smaż przez chwilę.",
+        "Dodaj krewetki, smaż przez 2-3 minuty, aż zmienią kolor.",
+        "Dodaj cukinię, sól i pieprz. Smaż przez około 3-5 minut, aż cukinia zmięknie.",
+        "Dodaj posiekaną pietruszkę, wymieszaj."
+      ]
+    },
+    {
+      "id": "id-movl82ja-8wzghl",
+      "createdAt": 1778164486102,
+      "name": "Sałatka z kurczakiem i awokado",
+      "meal_type": "kolacja",
+      "description": "Sycąca sałatka z dużą ilością białka.",
+      "ingredients": [
+        {
+          "item": "Pierś z kurczaka (grillowana lub gotowana)",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "item": "Awokado",
+          "quantity": 0.5,
+          "unit": "szt."
+        },
+        {
+          "item": "Pomidor",
+          "quantity": 1,
+          "unit": "szt."
+        },
+        {
+          "item": "Ogórek świeży",
+          "quantity": 0.5,
+          "unit": "szt."
+        },
+        {
+          "item": "Czerwona cebula",
+          "quantity": 20,
+          "unit": "g"
+        },
+        {
+          "item": "Mix sałat",
+          "quantity": 30,
+          "unit": "g"
+        },
+        {
+          "item": "Oliwa z oliwek",
+          "quantity": 1,
+          "unit": "łyżeczka"
+        },
+        {
+          "item": "Sok z cytryny",
+          "quantity": 1,
+          "unit": "łyżeczka"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Kurczaka pokrój w kostkę.",
+        "Awokado, pomidora, ogórka i cebulę pokrój w kostkę.",
+        "W misce wymieszaj mix sałat, kurczaka, awokado, pomidora, ogórka i cebulę.",
+        "Przygotuj sos: wymieszaj oliwę z sokiem z cytryny, solą i pieprzem.",
+        "Polej sałatkę sosem i delikatnie wymieszaj."
+      ]
+    },
+    {
+      "id": "id-movl82jb-8ani1u",
+      "createdAt": 1778164486103,
+      "name": "Kaszotto z kurczakiem i warzywami",
+      "meal_type": "kolacja",
+      "description": "Syte i zdrowe danie jednogarnkowe.",
+      "ingredients": [
+        {
+          "item": "Kasza jęczmienna (pęczak)",
+          "quantity": 50,
+          "unit": "g (suchej)"
+        },
+        {
+          "item": "Pierś z kurczaka",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "item": "Marchew",
+          "quantity": 40,
+          "unit": "g"
+        },
+        {
+          "item": "Pietruszka (korzeń)",
+          "quantity": 30,
+          "unit": "g"
+        },
+        {
+          "item": "Cebula",
+          "quantity": 30,
+          "unit": "g"
+        },
+        {
+          "item": "Czosnek",
+          "quantity": 1,
+          "unit": "ząbek"
+        },
+        {
+          "item": "Bulion drobiowy",
+          "quantity": 250,
+          "unit": "ml"
+        },
+        {
+          "item": "Oliwa z oliwek",
+          "quantity": 1,
+          "unit": "łyżka"
+        },
+        {
+          "item": "Tymianek",
+          "quantity": 0.5,
+          "unit": "łyżeczki"
+        },
+        {
+          "item": "Sól",
+          "quantity": "do smaku"
+        },
+        {
+          "item": "Pieprz",
+          "quantity": "do smaku"
+        }
+      ],
+      "instructions": [
+        "Kurczaka pokrój w kostkę.",
+        "Warzywa (marchew, pietruszka, cebula) pokrój w drobną kostkę, czosnek posiekaj.",
+        "W garnku rozgrzej oliwę, zeszklij cebulę i czosnek.",
+        "Dodaj kurczaka, obsmaż z każdej strony.",
+        "Dodaj marchew i pietruszkę, smaż chwilę.",
+        "Wsyp kaszę, wymieszaj.",
+        "Zalej gorącym bulionem, dodaj tymianek, sól i pieprz.",
+        "Gotuj pod przykryciem na małym ogniu, aż kasza wchłonie płyn i będzie miękka (około 20-25 minut).",
+        "W razie potrzeby dodaj więcej bulionu."
+      ]
+    },
+    {
+      "id": "id-movlapkl-s63iy4",
+      "createdAt": 1778164609269,
+      "name": "Makaron Penne z Sosem Pomidorowym i Bazylią",
+      "category": "obiad",
+      "servings": 2,
+      "calories": 450,
+      "time": 20,
+      "tags": [
+        "włoski",
+        "szybki",
+        "wegetariański"
+      ],
+      "source": "Kuchnia włoska",
+      "ingredients": [
+        {
+          "name": "Penne",
+          "amount": 200,
+          "unit": "g",
+          "aisle": "makarony"
+        },
+        {
+          "name": "Pomidory krojone z puszki",
+          "amount": 400,
+          "unit": "g",
+          "aisle": "nabiał"
+        },
+        {
+          "name": "Cebula",
+          "amount": 50,
+          "unit": "g",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "Czosnek",
+          "amount": 10,
+          "unit": "g",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "Oliwa z oliwek",
+          "amount": 15,
+          "unit": "ml",
+          "aisle": "oleje"
+        },
+        {
+          "name": "Świeża bazylia",
+          "amount": 15,
+          "unit": "g",
+          "aisle": "zioła"
+        },
+        {
+          "name": "Sól",
+          "amount": 5,
+          "unit": "g",
+          "aisle": "przyprawy"
+        },
+        {
+          "name": "Pieprz czarny świeżo mielony",
+          "amount": 2,
+          "unit": "g",
+          "aisle": "przyprawy"
+        },
+        {
+          "name": "Parmezan (opcjonalnie)",
+          "amount": 20,
+          "unit": "g",
+          "aisle": "nabiał"
+        }
+      ],
+      "steps": [
+        "Ugotuj makaron penne al dente zgodnie z instrukcją na opakowaniu. Odcedź, zachowując około 100 ml wody z gotowania.",
+        "W międzyczasie posiekaj cebulę i czosnek.",
+        "Na patelni rozgrzej oliwę z oliwek, zeszklij cebulę, a następnie dodaj czosnek i smaż jeszcze przez minutę.",
+        "Dodaj pomidory z puszki, dopraw solą i pieprzem. Gotuj na wolnym ogniu przez około 10 minut, aż sos zgęstnieje.",
+        "Dodaj odcedzony makaron do sosu, wlej trochę wody z gotowania makaronu, wymieszaj i gotuj jeszcze przez 1-2 minuty.",
+        "Dodaj posiekaną świeżą bazylię, wymieszaj. Podawaj posypane startym parmezanem, jeśli używasz."
+      ]
+    },
+    {
+      "id": "id-mp3qpqjh-jt06ph",
+      "createdAt": 1778657437853,
+      "name": "Przeciwzapalna sałatka odchudzająca z wysoką zawartością białka",
+      "category": "obiad",
+      "servings": 4,
+      "calories": 550,
+      "time": 30,
+      "tags": [
+        "przeciwzapalne",
+        "odchudzająca",
+        "wysoka zawartość białka",
+        "zdrowe tłuszcze"
+      ],
+      "source": "Nie podano",
+      "ingredients": [
+        {
+          "name": "ciecierzyca",
+          "amount": 400,
+          "unit": "g",
+          "aisle": "sucha"
+        },
+        {
+          "name": "kulki mini mozzarelli",
+          "amount": 200,
+          "unit": "g",
+          "aisle": "nabial"
+        },
+        {
+          "name": "pomidorki koktajlowe",
+          "amount": 10,
+          "unit": "szt.",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "zielone szparagi",
+          "amount": 1,
+          "unit": "wiązka",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "masło",
+          "amount": 2,
+          "unit": "łyżki",
+          "aisle": "nabial"
+        },
+        {
+          "name": "awokado",
+          "amount": 1,
+          "unit": "szt.",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "koper",
+          "amount": 1,
+          "unit": "wiązka",
+          "aisle": "warzywa"
+        },
+        {
+          "name": "pestki słonecznika",
+          "amount": 2,
+          "unit": "garście",
+          "aisle": "sucha"
+        },
+        {
+          "name": "oliwa z oliwek",
+          "amount": null,
+          "unit": null,
+          "aisle": "inne"
+        },
+        {
+          "name": "musztarda",
+          "amount": 1,
+          "unit": "łyżeczka",
+          "aisle": "inne"
+        },
+        {
+          "name": "miód",
+          "amount": null,
+          "unit": null,
+          "aisle": "inne"
+        },
+        {
+          "name": "sok z cytryny",
+          "amount": null,
+          "unit": null,
+          "aisle": "inne"
+        },
+        {
+          "name": "sól",
+          "amount": null,
+          "unit": null,
+          "aisle": "inne"
+        },
+        {
+          "name": "pieprz",
+          "amount": null,
+          "unit": null,
+          "aisle": "inne"
+        }
+      ],
+      "steps": [
+        "Odłam twarde końcówki szparagów, pokrój je na mniejsze kawałki i zblanszuj na patelni z 2 łyżkami masła przez około 5 minut, aż lekko zmiękną, ale pozostaną chrupiące.",
+        "Pomidorki koktajlowe oraz kulki mini mozzarelli przekrój na pół, a awokado obierz i pokrój w kostkę.",
+        "Na suchej patelni podpraż pestki słonecznika, aż zaczną pachnieć.",
+        "Do dużej miski wrzuć mozzarellę, ugotowaną ciecierzycę, pokrojone pomidorki, ciepłe szparagi i awokado.",
+        "Całość posyp posiekanym koperkiem, prażonym słonecznikiem, polej sosem musztardowo-miodowym i dokładnie wymieszaj!"
+      ]
+    }
+  ],
+  "mealPlans": [
+    {
+      "id": "id-movj2yl6-gftn3f",
+      "date": "2026-05-06",
+      "slot": "sniadanie",
+      "recipeId": "id-mov4x37o-edraay",
+      "servings": 1
+    },
+    {
+      "id": "id-movle900-9031q9",
+      "date": "2026-05-06",
+      "slot": "obiad",
+      "recipeId": "id-movl82iu-wj0uuc"
+    }
+  ],
+  "pantry": [],
+  "shopping": [
+    {
+      "id": "id-movj30yk-ibhoid",
+      "name": "filet z łososia",
+      "amount": 300,
+      "unit": "g",
+      "aisle": "mieso",
+      "checked": false,
+      "addedAt": 1778160891548
+    },
+    {
+      "id": "id-movj30yp-6e2bv7",
+      "name": "brokuł",
+      "amount": 400,
+      "unit": "g",
+      "aisle": "warzywa",
+      "checked": false,
+      "addedAt": 1778160891553
+    },
+    {
+      "id": "id-movj30yq-7wqpsh",
+      "name": "cytryna",
+      "amount": 1.25,
+      "unit": "szt",
+      "aisle": "warzywa",
+      "checked": false,
+      "addedAt": 1778160891554
+    },
+    {
+      "id": "id-movj30yq-rojswt",
+      "name": "oliwa",
+      "amount": 30,
+      "unit": "ml",
+      "aisle": "sucha",
+      "checked": false,
+      "addedAt": 1778160891554
+    },
+    {
+      "id": "id-movj30yr-2byn3u",
+      "name": "czosnek",
+      "amount": 6,
+      "unit": "ząbki",
+      "aisle": "warzywa",
+      "checked": false,
+      "addedAt": 1778160891555
+    },
+    {
+      "id": "id-movj30ys-68nkud",
+      "name": "koperek",
+      "amount": 5,
+      "unit": "g",
+      "aisle": "warzywa",
+      "checked": false,
+      "addedAt": 1778160891556
+    },
+    {
+      "id": "id-movl3o0l-xt579e",
+      "name": "chleb pełnoziarnisty",
+      "amount": 80,
+      "unit": "g",
+      "aisle": "pieczywo",
+      "checked": false,
+      "addedAt": 1778164280661
+    },
+    {
+      "id": "id-movl3o0m-erx0rq",
+      "name": "jaja",
+      "amount": 2,
+      "unit": "szt",
+      "aisle": "nabial",
+      "checked": false,
+      "addedAt": 1778164280662
+    },
+    {
+      "id": "id-movl3o0m-mbbxts",
+      "name": "awokado",
+      "amount": 1,
+      "unit": "szt",
+      "aisle": "warzywa",
+      "checked": false,
+      "addedAt": 1778164280662
+    },
+    {
+      "id": "id-movl3o0n-ovrpyb",
+      "name": "chili w płatkach",
+      "amount": 1,
+      "unit": "g",
+      "aisle": "sucha",
+      "checked": false,
+      "addedAt": 1778164280663
+    },
+    {
+      "id": "id-movl3o0o-dbdz5z",
+      "name": "buraki",
+      "amount": 1000,
+      "unit": "g",
+      "aisle": "warzywa",
+      "checked": false,
+      "addedAt": 1778164280664
+    },
+    {
+      "id": "id-movl3o0p-siql1d",
+      "name": "ziemniaki",
+      "amount": 1000,
+      "unit": "g",
+      "aisle": "warzywa",
+      "checked": false,
+      "addedAt": 1778164280665
+    },
+    {
+      "id": "id-movl3o0p-us6fij",
+      "name": "marchewka (do włoszczyzny)",
+      "amount": 2,
+      "unit": "szt",
+      "aisle": "warzywa",
+      "checked": false,
+      "addedAt": 1778164280665
+    },
+    {
+      "id": "id-movl3o0p-zaxvok",
+      "name": "bulion warzywny lub mięsny",
+      "amount": 2250,
+      "unit": "ml",
+      "aisle": "inne",
+      "checked": false,
+      "addedAt": 1778164280665
+    },
+    {
+      "id": "id-movl3o0q-dz15ca",
+      "name": "seler (do włoszczyzny)",
+      "amount": 1,
+      "unit": "kawałek",
+      "aisle": "warzywa",
+      "checked": false,
+      "addedAt": 1778164280666
+    },
+    {
+      "id": "id-movl3o0q-imim17",
+      "name": "pietruszka (do włoszczyzny)",
+      "amount": 1,
+      "unit": "szt",
+      "aisle": "warzywa",
+      "checked": false,
+      "addedAt": 1778164280666
+    },
+    {
+      "id": "id-movl3o0r-3ok0en",
+      "name": "por (do włoszczyzny)",
+      "amount": 1,
+      "unit": "szt",
+      "aisle": "warzywa",
+      "checked": false,
+      "addedAt": 1778164280667
+    },
+    {
+      "id": "id-movl3o0r-9tjx5n",
+      "name": "ocet spirytusowy",
+      "amount": 4,
+      "unit": "łyżki",
+      "aisle": "inne",
+      "checked": false,
+      "addedAt": 1778164280667
+    },
+    {
+      "id": "id-movl3o0r-ppk2pp",
+      "name": "cebula",
+      "amount": 1,
+      "unit": "duża sztuka",
+      "aisle": "warzywa",
+      "checked": false,
+      "addedAt": 1778164280667
+    },
+    {
+      "id": "id-movl3o0s-1d7e7w",
+      "name": "cukier",
+      "amount": 2,
+      "unit": "łyżki",
+      "aisle": "inne",
+      "checked": false,
+      "addedAt": 1778164280668
+    },
+    {
+      "id": "id-movl3o0s-dti5cf",
+      "name": "liście laurowe",
+      "amount": 4,
+      "unit": "szt",
+      "aisle": "inne",
+      "checked": false,
+      "addedAt": 1778164280668
+    },
+    {
+      "id": "id-movl3o0s-e0vwy3",
+      "name": "ziele angielskie",
+      "amount": 6,
+      "unit": "ziarna",
+      "aisle": "inne",
+      "checked": false,
+      "addedAt": 1778164280668
+    },
+    {
+      "id": "id-movl3o0t-9w5kyc",
+      "name": "majeranek suszony",
+      "amount": 1,
+      "unit": "łyżka",
+      "aisle": "inne",
+      "checked": false,
+      "addedAt": 1778164280669
+    }
+  ],
+  "settings": {
+    "id": "main",
+    "kcalLimitDay": 1800,
+    "kcalLimitObiad": 500,
+    "kcalLimitKolacja": 400,
+    "allergens": [],
+    "diet": "",
+    "expiryAlert": 3,
+    "apiKey": "AIzaSyAHQlbuEbE61DfbWtVdjYt90w06bvJsCrE",
+    "geminiModel": "gemini-2.5-flash-lite"
+  }
+}
